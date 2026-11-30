@@ -1,0 +1,50 @@
+## Batch 2
+
+### Clip 2.4 — TIER 1 (Micro): The Weapon That Pulls Its Own Trigger
+- Slicing Range: [00:33:17] to [00:34:13] (~56s)
+- Hook Line (0-3s): "AI is the first weapon in the history of civilization that will be able to pull its own trigger, have its own opinions, and have its own morality."
+- Payoff Line: "That poses a very big question for us as a people."
+- Top-of-Screen Context Overlay: "'Pulls its own trigger' — Miles Taylor on AI warfare"
+- Description: #ArtificialIntelligence #NationalSecurity #JoyReid #MilesTaylor #AutonomousWeapons Miles Taylor declares AI the first weapon that can choose its own targets—and forces a stark question over whether democracies keep a human on the kill switch. Via @thereidout. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation.
+- Comment Question: "Is outlawing autonomous kill decisions national survival—or does refusing to build them hand adversaries the first self-firing arsenal?"
+
+## Batch 4
+
+### Clip 4.2 — TIER 1 (Micro): Byron Donalds Cuts Israel Aid
+- Slicing Range: [01:10:15] to [01:11:16] (~61s)
+- Hook Line (0-3s): ">> every day of the week and twice on Sunday?"
+- Payoff Line: "United States and the state of Israel."
+- Top-of-Screen Context Overlay: "'Every day of the week' — Donalds on Israel aid"
+- Description: #ByronDonalds #IsraelAid #GOPPolitics #JoyReid #ForeignAid Rep. Byron Donalds fires back as the panel corners him on whether U.S. aid to Israel should ride on loyalty tests in every spending fight. Via @thereidout. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation.
+- Comment Question: "Is tying Israel aid to political conditions principled foreign policy—or a GOP primary stunt that fractures a core alliance?"
+
+## Batch 1
+
+### Clip 1.7 — TIER 2 (Deep-Dive): AI Execs Say the Quiet Part
+- Slicing Range: [00:19:49] to [00:22:18] (~153s)
+- Hook Line (0-3s): "Here are just some of the crazy things that he clocked from the CEO and executives at Claw."
+- Payoff Line: "Yeah, we're cooked."
+- Top-of-Screen Context Overlay: "Anthropic leaders on unemployment, war, and pdoom odds"
+- Description: #Anthropic #ArtificialIntelligence #JoyReid #AILayoffs #TechPolicy Anthropic's own leaders admit mass unemployment, war escalation, and double-digit odds of catastrophe—then the panel lands on one verdict: we're cooked. Via @thereidout. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation.
+- Comment Question: "When AI CEOs privately price in societal collapse, is a hard pause on deployment overdue—or does slowing U.S. labs guarantee rivals ship first?"
+
+## Batch 4
+
+### Clip 4.6 — TIER 2 (Deep-Dive): Give Chuck Schumer Credit? How Dare You
+- Slicing Range: [01:25:54] to [01:28:28] (~154s)
+- Hook Line (0-3s): "for you to give Chuck Schumer, the Senate Minority Leader, credit for the victories which were heuned from the hard work, blood, sweat, and tears of activists all over the country, the Working Families Party,"
+- Payoff Line: "He doesn't get the credit."
+- Top-of-Screen Context Overlay: "What everyone missed about who earned the Blunami"
+- Description: #ChuckSchumer #Democrats #JoyReid #Blunami #GrassrootsPolitics The Blunami blowback erupts as activists reject giving Chuck Schumer credit for wins they say were bought with blood, sweat, and organizing—not Senate leadership. Via @thereidout. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation.
+- Comment Question: "Does Chuck Schumer deserve the headline for the Blunami—or is crediting party brass a strategic betrayal of the organizers who delivered the votes?"
+
+## Batch 2
+
+### Clip 2.6 — TIER 2 (Deep-Dive): Gaming the Algorithm Before You See It
+- Slicing Range: [00:26:39] to [00:29:06] (~147s)
+- Hook Line (0-3s): "Do you see genuine opportunity? Uh how can AI help improve Jewish representation and all these issues?"
+- Payoff Line: "And then it all happens."
+- Top-of-Screen Context Overlay: "What everyone missed about AI CEOs gaming chatbots"
+- Description: #ArtificialIntelligence #BigTech #JoyReid #AIEthics #Chatbots The panel exposes how AI executives tune chatbots and narratives before the public ever asks—so the algorithm answers before you type. Via @thereidout. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation.
+- Comment Question: "When tech CEOs pre-shape what AI says on identity and politics, is that corporate free speech—or outright manipulation voters never consented to?"
+

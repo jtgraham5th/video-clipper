@@ -1,0 +1,49 @@
+## Batch 3
+
+### Clip 3.7 — TIER 2 (Deep-Dive): The Architect — Stephen Miller Supercut
+- Slicing Range: [01:17:46] to [01:20:46] (~180s)
+- Hook Line (0-3s): "And I I want to play for you the guy who is the architect of that killing."
+- Payoff Line: "this country doesn't have a future."
+- Top-of-Screen Context Overlay: "Joy Reid on Stephen Miller ICE policy architect"
+- Description: "#StephenMiller #ICE #JoyReid #Immigration #WhiteHouse Joy Reid pins deadly federal enforcement on Stephen Miller—and a brutal supercut ties masked agents in American streets to an ideology that ends with a stark warning: this country doesn't have a future. Via @JoyAnnReid. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation."
+- Comment Question: "Is Miller the unelected power Democrats must remove at the source—or does focusing on one aide let elected leaders escape accountability for every custody death on their watch?"
+
+## Batch 1
+
+### Clip 1.6 — TIER 2 (Deep-Dive): ASI’s Billion-Dollar FAA Grift
+- Slicing Range: [00:13:00] to [00:15:02] (~122s)
+- Hook Line (0-3s): "A Boston software company with roughly 165 employees now holds more than $1 billion in potential federal contracts."
+- Payoff Line: "allowed to bid. I told you guys this on Friday."
+- Top-of-Screen Context Overlay: "Why Congress is facing backlash over FAA contractor ASI"
+- Description: "#FAA #Congress #AirTravel #GovernmentContracts #Accountability A 165-employee Boston firm is locked into more than $1 billion in FAA contracts while lawmakers scramble—and rivals get boxed out of bidding as the nation reels from the longest ground stop since 9/11. Via @JoyAnnReid. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation."
+- Comment Question: "When Congress steers billion-dollar FAA work to a tiny insider firm, is that emergency modernization—or a deliberate monopoly while millions of travelers pay the price?"
+
+## Batch 4
+
+### Clip 4.5 — TIER 1 (Micro): ICE Custody Deaths Skyrocket
+- Slicing Range: [01:42:47] to [01:43:40] (~49s)
+- Hook Line (0-3s): "this is the reason that it just actually isn't good enough."
+- Payoff Line: "They are masked and they are unleashed and they do not need to exist."
+- Top-of-Screen Context Overlay: "Joy Reid on deaths surging in ICE custody"
+- Description: "#ICE #CustodyDeaths #Immigration #JoyReid #CivilRights Deaths in ICE custody are climbing and Joy Reid draws a hard line: masked, unleashed enforcement is beyond reform—and the institution itself has to go. Via @JoyAnnReid. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation."
+- Comment Question: "With body counts rising inside detention, is abolishing ICE the only moral red line—or does ending the agency hand Republicans a law-and-order cudgel Democrats can't survive?"
+
+## Batch 2
+
+### Clip 2.4 — TIER 1 (Micro): Fascist Collaboration Inside the Party
+- Slicing Range: [00:38:03] to [00:38:46] (~43s)
+- Hook Line (0-3s): "I am very much now privy to the fascist collaboration that takes place in our own party."
+- Payoff Line: "It actually backfired."
+- Top-of-Screen Context Overlay: "Jennifer Welch on Democrats and fascist collaboration"
+- Description: "#Democrats #JenniferWelch #Schumer #PartyPolitics #Accountability Jennifer Welch goes on record: fascist collaboration is happening inside the Democratic Party—and the gamble already backfired on the people who were told to trust the strategy. Via @JoyAnnReid. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation."
+- Comment Question: "When a Democrat insider calls out 'fascist collaboration' within the party, is that saving the coalition—or handing the GOP ammunition to paint the entire opposition as chaotic and unfit to govern?"
+
+## Batch 1
+
+### Clip 1.7 — TIER 2 (Deep-Dive): Jennifer Welch — Tech Oligarchs Running the Country
+- Slicing Range: [00:25:38] to [00:27:40] (~122s)
+- Hook Line (0-3s): ">> taking over. What's happening?"
+- Payoff Line: "with this is a shakedown. It is a grift."
+- Top-of-Screen Context Overlay: "Why Jennifer Welch is panicking over cascading tech failures"
+- Description: "#BigTech #JenniferWelch #FAA #Oligarchs #Grift Jennifer Welch warns tech oligarchs are seizing the levers of government—and calls the FAA meltdown and cascading failures what they are: a shakedown and a grift at national scale. Via @JoyAnnReid. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation."
+- Comment Question: "When private tech barons control critical infrastructure and Congress looks the other way, is breaking them up the fix—or has oligarch capture already made regulation performative theater?"

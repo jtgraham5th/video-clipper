@@ -1,0 +1,36 @@
+## Clip 3.6 — Gerald Griggs — Police Narrative vs. Witnesses
+
+### Cue 1
+- Clip range: [00:00:08] to [00:00:12]
+- Source range: [01:24:15] to [01:24:19]
+- Spoken anchor: "chase someone, you shoot them in the back."
+- Asset type: Headline Screenshot
+- Search query: Henry County Georgia police fatally shoot 16-year-old Tyree House November 2025
+
+### Cue 2
+- Clip range: [00:00:14] to [00:00:18]
+- Source range: [01:24:21] to [01:24:25]
+- Spoken anchor: "the story that you read was the police narrative, but the witnesses have told a"
+- Asset type: Headline Screenshot
+- Search query: Henry County Police shooting account witnesses dispute Tyree House
+
+### Cue 3
+- Clip range: [00:00:23] to [00:00:27]
+- Source range: [01:24:30] to [01:24:34]
+- Spoken anchor: "a student at Woodland High School. He was an honor student. He was a football"
+- Asset type: Real Person Photo
+- Search query: Tyree House Woodland High School Henry County Georgia honor student football
+
+### Cue 4
+- Clip range: [00:00:33] to [00:00:37]
+- Source range: [01:24:40] to [01:24:44]
+- Spoken anchor: "because merely he was waiting on his mother at the Crispy Cream when the"
+- Asset type: Field Video
+- Search query: Krispy Kreme Henry County Georgia McDonough location exterior B-roll
+
+### Cue 5
+- Clip range: [00:01:02] to [00:01:06]
+- Source range: [01:25:09] to [01:25:13]
+- Spoken anchor: "when we pay for with our taxpayer dollars the body cam footage that they"
+- Asset type: Field Video
+- Search query: Georgia police body-worn camera footage release transparency news B-roll

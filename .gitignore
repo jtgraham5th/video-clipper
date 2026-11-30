@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.DS_Store
+
+# Working media and the full source transcript stay on this machine.
+clips/
+transcript.txt
+source-transcript*.vtt
+Clipping.pdf
+*.mp4

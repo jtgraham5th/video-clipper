@@ -1,0 +1,49 @@
+## Batch 4
+
+### Clip 4.5 — TIER 1 (Micro): ICE Custody Deaths Skyrocket
+- Slicing Range: [01:42:47] to [01:43:40] (~49s)
+- Hook Line (0-3s): "this is the reason that it just actually isn't good enough."
+- Payoff Line: "They are masked and they are unleashed and they do not need to exist."
+- Top-of-Screen Context Overlay: "Joy Reid on deaths surging in ICE custody"
+- Description: "#ICE #CustodyDeaths #Immigration #JoyReid #CivilRights Deaths in ICE detention are spiking as Joy Reid rejects half-measures: masked agents operating without accountability aren't fixable—and the agency shouldn't survive reform. Via @JoyAnnReid. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation."
+- Comment Question: "As the body count inside ICE facilities climbs, is dismantling the agency the only morally defensible move—or does abolition cede the immigration fight to Republicans running hard on law and order?"
+
+## Batch 1
+
+### Clip 1.4 — TIER 1 (Micro): Ground Stop Wasn’t 9/11 — Planes Kept Flying
+- Slicing Range: [00:08:26] to [00:09:32] (~66s)
+- Hook Line (0-3s): "Unlike 911 when nearly 6,000 planes, it was actually more about 4,500 planes were ordered not just to you know continue your flight as normal but then just don't take off another flight."
+- Payoff Line: "That is not what happened."
+- Top-of-Screen Context Overlay: "Joy Reed confronts FAA spin over nationwide ground stop"
+- Description: "#FAA #GroundStop #JoyReid #AviationCrisis #Accountability Joy Reid dismantles the 9/11 comparison officials use for Friday's outage—thousands of planes were told to keep flying while the public was sold a full nationwide halt. Via @JoyAnnReid. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation."
+- Comment Question: "When regulators claim a total ground stop but flights keep moving, is that a communications failure—or a lie—and who gets fired first?"
+
+## Batch 2
+
+### Clip 2.6 — TIER 2 (Deep-Dive): Rashad’s Case Against Schumer Leadership
+- Slicing Range: [00:34:52] to [00:37:36] (~164s)
+- Hook Line (0-3s): "I remember specifically meeting directly with Chuck Schumer, um, Senator Schumer at the time to try to get him to move the bill to the floor."
+- Payoff Line: "people that are not ready for prime time."
+- Top-of-Screen Context Overlay: "Why Democrats want Senate leadership changed now"
+- Description: "#ChuckSchumer #SenateLeadership #BigTech #RashadRobinson #Democrats Rashad Robinson details a face-to-face push to get antitrust legislation to the Senate floor—and names leadership that stalled reform while tied to Amazon and Meta money at home. Via @JoyAnnReid. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation."
+- Comment Question: "Is retaining Chuck Schumer as Senate leader a necessary stability play—or a betrayal of the moment when his household's Big Tech ties met a bill he refused to move?"
+
+## Batch 4
+
+### Clip 4.7 — TIER 2 (Deep-Dive): Abolish ICE or Miller Wins
+- Slicing Range: [01:39:55] to [01:42:19] (~142s)
+- Hook Line (0-3s): "How dangerous would it be for Democrats who will now control the House and Senate to leave ICE in place with Steven Miller in charge of that armed masked militia?"
+- Payoff Line: "going to succeed in his in his vision."
+- Top-of-Screen Context Overlay: "Guerrero confronts Democrats over leaving ICE intact"
+- Description: "#AbolishICE #StephenMiller #Immigration #Democrats #JoyReid Jean Guerrero puts a stark choice to Democrats taking Congress: leave Stephen Miller commanding a masked ICE force and he will execute the cruelty he has spent a lifetime building. Via @JoyAnnReid. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation."
+- Comment Question: "If Democrats control the House and Senate but preserve ICE under Stephen Miller, are they choosing pragmatic governance—or handing an armed agency to the man most committed to making his vision federal reality?"
+
+## Batch 1
+
+### Clip 1.2 — TIER 1 (Micro): Every Plane Stopped — Longest Since 9/11
+- Slicing Range: [00:05:05] to [00:06:08] (~63s)
+- Hook Line (0-3s): ">> This is every plane over America on Friday afternoon."
+- Payoff Line: "the country until further notice."
+- Top-of-Screen Context Overlay: "'Longest ground stop since 9/11' — Joy on FAA outage"
+- Description: "#FAA #GroundStop #JoyReid #AirTravel #NationalSecurity Friday's FAA meltdown froze every plane over America in the longest nationwide ground stop since 9/11—Joy Reid maps the crisis as officials ground the country until further notice. Via @JoyAnnReid. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation."
+- Comment Question: "After the longest U.S. ground stop since 9/11, should Congress prioritize emergency FAA tech funding—or hold Transportation leaders accountable before another nationwide halt?"

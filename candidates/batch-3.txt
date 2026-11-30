@@ -1,0 +1,43 @@
+## Batch 3
+
+### Clip 3.1 — TIER 1 (Micro): Black Forward — Jim Crow 2.0
+- Slicing Range: [01:09:38] to [01:10:38] (~60s)
+- Hook Line (0-3s): "You are about to see a economic calamity come down in black America."
+- Payoff Line: "this is the moment."
+- Top-of-Screen Context Overlay: "‘Jim Crow 2.0’ — Roland Martin on Black Forward book"
+
+### Clip 3.2 — TIER 1 (Micro): Town Hall — “Still Look European”
+- Slicing Range: [01:11:48] to [01:13:02] (~74s)
+- Hook Line (0-3s): "Today, Poland and Hungary are the only two member states who still look European."
+- Payoff Line: "Now I can't control people in Europe."
+- Top-of-Screen Context Overlay: "Attendee confronts Senator Scott on borders and faith"
+
+### Clip 3.3 — TIER 1 (Micro): Mississippi Kids — SNAP Cuts
+- Slicing Range: [01:13:33] to [01:14:36] (~65s)
+- Hook Line (0-3s): "children in Mississippi go to bed hungry."
+- Payoff Line: "to move our economy forward is jobs."
+- Top-of-Screen Context Overlay: "Voter calls out Scott over historic SNAP cuts"
+
+### Clip 3.4 — TIER 1 (Micro): Run Where Democrats Don’t
+- Slicing Range: [01:16:05] to [01:17:10] (~67s)
+- Hook Line (0-3s): "What advice would you give to a person who is standing up to run for one of those previously uncontested seats?"
+- Payoff Line: "That would be my advice."
+- Top-of-Screen Context Overlay: "Lex Scott advises first-time candidates in red districts"
+
+### Clip 3.5 — TIER 1 (Micro): Tyree House — “No Reason at All”
+- Slicing Range: [01:22:56] to [01:23:52] (~58s)
+- Hook Line (0-3s): "it was no reason, no reason at all for this to happen to him."
+- Payoff Line: "You took my son and you have no reason to explain to me why."
+- Top-of-Screen Context Overlay: "‘No reason at all’ — Tyree House’s mother speaks"
+
+### Clip 3.6 — TIER 2 (Deep-Dive): Gerald Griggs — Police Narrative vs. Witnesses
+- Slicing Range: [01:24:07] to [01:26:20] (~133s)
+- Hook Line (0-3s): "You chase someone, you shoot them in the back."
+- Payoff Line: "explain to her what happened to her child."
+- Top-of-Screen Context Overlay: "Attorney Gerald Griggs disputes Henry County police account"
+
+### Clip 3.7 — TIER 2 (Deep-Dive): Michael Harriot — Democrats Need a Southern Strategy
+- Slicing Range: [01:30:52] to [01:33:02] (~130s)
+- Hook Line (0-3s): "not a single black woman spoke."
+- Payoff Line: "where black voters outvote white voters."
+- Top-of-Screen Context Overlay: "Michael Harriot says Democrats must invest in the South"

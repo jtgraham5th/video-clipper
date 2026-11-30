@@ -1,0 +1,49 @@
+## Batch 3
+
+### Clip 3.4 — TIER 1 (Micro): Twenty-Five Percent Drop, Then Trump's Call
+- Slicing Range: [00:29:39] to [00:30:21] (~42s)
+- Hook Line (0-3s): "The only thing that has changed and that has apparently tipped the scales for Nvidia's board of directors is the 25% drop in Nvidia's market capitalization since this story became public."
+- Payoff Line: "dangerous for national security, for the country, and for the world at large."
+- Top-of-Screen Context Overlay: "What everyone missed about Trump's Nvidia board call"
+- Description: #Nvidia #DonaldTrump #JensenHuang #NationalSecurity #DonLemon Nvidia shares plunged 25%, an alleged Trump call reportedly moved the board, and Jensen Huang was back before an espionage probe finished—the panel calls that bargain a direct strike on national security. Via @donlemon. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation.
+- Comment Question: When market panic and a White House phone call decide a CEO's fate mid-investigation, is that the president defending American chips—or boards selling out public safety for stock price?
+
+## Batch 3
+
+### Clip 3.2 — TIER 1 (Micro): Spy Affair, Open Case, CEO Returns
+- Slicing Range: [00:28:12] to [00:28:51] (~39s)
+- Hook Line (0-3s): "When you fire someone for a possible — no, not possible, but for an affair with someone who might be a spy, when state secrets could have been leaked, and now that person comes back without completing the investigation."
+- Payoff Line: "This is what we see today with Jensen Wong being reinstated."
+- Top-of-Screen Context Overlay: "Host confronts Chris over spy affair reinstatement"
+- Description: #Nvidia #Espionage #JensenHuang #StateSecrets #DonLemon The host drops the contradiction in plain terms: a possible spy affair, state secrets on the line, an open probe—and Jensen Huang returns to power anyway. Via @donlemon. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation.
+- Comment Question: Should any CEO linked to a possible espionage leak stay barred until investigators close the case—or does reinstating Jensen Huang prove Wall Street always wins the veto over national security?
+
+## Batch 3
+
+### Clip 3.7 — TIER 2 (Deep-Dive): General Honoré — Too Big to Fail Technocracy
+- Slicing Range: [00:32:28] to [00:34:42] (~134s)
+- Hook Line (0-3s): "Would you or anyone else in your position know how to handle something catastrophic at this time?"
+- Payoff Line: "because it doesn't involve democracy, Don."
+- Top-of-Screen Context Overlay: "Why Americans are panicking over technocracy replacing democracy"
+- Description: #GeneralHonoré #Technocracy #ArtificialIntelligence #Democracy #DonLemon General Honoré warns Silicon Valley's too-big-to-fail playbook leaves catastrophes in the hands of unelected tech chiefs—and democracy itself is not in the room when the systems fail. Via @donlemon. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation.
+- Comment Question: If AI and grid failures get answered only by tech CEOs Congress cannot fire, is trusting them emergency pragmatism—or an open surrender of democratic rule?
+
+## Batch 2
+
+### Clip 2.7 — TIER 2 (Deep-Dive): Full Speed vs. Full Distrust
+- Slicing Range: [00:24:02] to [00:26:39] (~157s)
+- Hook Line (0-3s): "And the main argument that's going on right now between Silicon Valley and the administration is that there are people in the administration, led by the president, David Sachs, his chief AI advisor, and then all of Silicon Valley, who are saying that we should be going 100,000 miles per hour, trying to accelerate the development, implementation, and improvement of AI as quickly as possible."
+- Payoff Line: "And so, unfortunately, it is impossible to trust the government when it tells us what is really happening, or when it tries to regulate it."
+- Top-of-Screen Context Overlay: "Chris Hymes confronts accelerationists over China chip deals"
+- Description: #ArtificialIntelligence #DonaldTrump #ChinaChips #SiliconValley #DonLemon Chris Hymes draws the fault line between Trump-world AI accelerationists and skeptics who say rushed China chip deals and zero oversight make regulation—and honest government—impossible. Via @donlemon. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation.
+- Comment Question: Is racing AI at full speed to beat China a patriotic duty—or a reckless gamble that leaves Americans unprotected when the next shock hits?
+
+## Batch 1
+
+### Clip 1.3 — TIER 1 (Micro): Outages, Fired Cyber Chief, TikTok Panic
+- Slicing Range: [00:01:51] to [00:02:38] (~47s)
+- Hook Line (0-3s): "Airlines, banks, technology companies, government agencies—one failure after another."
+- Payoff Line: "people want to know what the hell is going on"
+- Top-of-Screen Context Overlay: "Why social media is panicking over cyber blackout rumors"
+- Description: #CyberOutages #NationalSecurity #TikTok #DonaldTrump #DonLemon Airlines, banks, and federal agencies stack failures while a fired cyber chief and TikTok-fueled blackout rumors push the public to demand who is actually in charge. Via @donlemon. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation.
+- Comment Question: When outages cascade and viral panic spreads faster than official answers, should Washington declare a cyber emergency now—or has firing the cyber chief already proved leaders are not serious about defense?

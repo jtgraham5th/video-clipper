@@ -1,0 +1,47 @@
+## Batch 2
+
+### Clip 2.3 — TIER 1 (Micro): Denver Stage — “You’re a Traitor”
+- Slicing Range: [00:12:55] to [00:13:27] (~32s)
+- Hook Line (0-3s): "And I think 90% of Democrats demanded impeachment and you didn't do it, you got the job done,"
+- Payoff Line: "You're screwing all your people."
+- Top-of-Screen Context Overlay: "Protester confronts Jeffries over impeachment and Trump ties"
+- Description: "#HakeemJeffries #DemocratParty #TrumpImpeachment #DenverProtest A Denver protester tears into Hakeem Jeffries as a traitor for blocking impeachment while Democrats still answer to Trump-era politics. Via @DonLemon. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation."
+- Comment Question: "Is refusing to impeach Trump a strategic party calculation—or a betrayal of the base that elected these leaders?"
+
+## Batch 4
+
+### Clip 4.2 — TIER 1 (Micro): Why Remove Hakim Now?
+- Slicing Range: [00:41:52] to [00:42:43] (~51s)
+- Hook Line (0-3s): "Why do we have to remove Hakim now? This doesn't make any sense."
+- Payoff Line: "And you know, he's a politician who represents a district, and if the Democratic Party wants to become the party of \"purity,\" then we're no better than them."
+- Top-of-Screen Context Overlay: "Carville defends Jeffries over intraparty ouster calls"
+- Description: "#JamesCarville #HakeemJeffries #DemocratCivilWar #HouseDemocrats James Carville blasts the push to oust Jeffries right after Democratic wins, warning purity politics will sink the coalition. Via @DonLemon. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation."
+- Comment Question: "Should Democrats protect Jeffries after midterm wins—or purge leadership the moment progressives demand accountability?"
+
+### Clip 4.3 — TIER 1 (Micro): Not a Cult
+- Slicing Range: [00:42:45] to [00:43:30] (~45s)
+- Hook Line (0-3s): "When you are in a coalition, you must work to maintain and preserve its integrity."
+- Payoff Line: "I don't want to be in a cult. I don't want to be in the party of \"purity.\" I want to be part of the coalition."
+- Top-of-Screen Context Overlay: "James Carville rejects Democratic Party purity tests"
+- Description: "#JamesCarville #DemocratParty #PurityPolitics #CoalitionPolitics Carville draws a hard line between winning coalitions and cultish purity tests tearing Democrats apart from within. Via @DonLemon. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation."
+- Comment Question: "Has the Democratic Party crossed into cult-level purity—or are progressives right to demand total ideological discipline?"
+
+## Batch 3
+
+### Clip 3.7 — TIER 2 (Deep-Dive): Transparency, AIPAC, and Good-Faith Questions
+- Slicing Range: [00:26:33] to [00:29:03] (~150s)
+- Hook Line (0-3s): "I think people are now demanding transparency in government."
+- Payoff Line: "they go to, and war do not become anti-Semitic."
+- Top-of-Screen Context Overlay: "Host presses Richmond on AIPAC money and Gaza war"
+- Description: "#AIPAC #GazaWar #HakeemJeffries #DemocratLeadership The show forces a reckoning over AIPAC cash, Gaza, and whether questioning war funding is smeared as anti-Semitism. Via @DonLemon. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation."
+- Comment Question: "When lawmakers take AIPAC money during a Gaza war, is scrutiny legitimate oversight—or does it cross into dangerous scapegoating?"
+
+## Batch 2
+
+### Clip 2.6 — TIER 2 (Deep-Dive): Ejections, Youth Climate, and the Establishment Closes Ranks
+- Slicing Range: [00:15:06] to [00:17:35] (~149s)
+- Hook Line (0-3s): "The security guards took the protester out, and when they asked him why he did it, he didn't hold back."
+- Payoff Line: "he also has the right to defend himself."
+- Top-of-Screen Context Overlay: "What everyone missed about Jeffries' Denver protest wave"
+- Description: "#HakeemJeffries #ClimateProtest #Schumer #DemocratEstablishment Security ejects a climate protester demanding Schumer and Jeffries resign—then Jeffries frames the backlash as politics as usual. Via @DonLemon. Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation."
+- Comment Question: "When leaders eject young climate protesters mid-event, are they defending democracy—or proving the establishment will crush dissent to stay in power?"

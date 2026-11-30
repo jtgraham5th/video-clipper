@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video Clipper Desk</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1419;
+      --panel: #1a222c;
+      --line: #2c3846;
+      --text: #e7eef7;
+      --muted: #9fb3c8;
+      --accent: #5b9fd4;
+      --ok: #3dba7a;
+      --warn: #d4a017;
+      --bad: #d45b5b;
+      --nav: #0b1015;
+      --nav-width: 200px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font: 14px/1.45 system-ui, -apple-system, Segoe UI, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: grid;
+      grid-template-columns: var(--nav-width) 1fr;
+    }
+    #sidebar {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      height: 100vh;
+      background: var(--nav);
+      border-right: 1px solid var(--line);
+      padding: 20px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    #sidebar .brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 8px;
+    }
+    #sidebar a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    #sidebar a:hover { background: #15202b; color: var(--text); }
+    #sidebar a.active { background: #1d3348; color: #cfe8ff; }
+    .shell { min-width: 0; display: flex; flex-direction: column; min-height: 100vh; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      align-items: flex-end;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: rgba(15,20,25,.96);
+      z-index: 5;
+      padding: 16px;
+    }
+    main { padding: 16px; max-width: 1280px; width: 100%; }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    .show { color: var(--muted); font-size: 13px; }
+    .show strong { color: var(--text); }
+    .row { display: flex; gap: 8px; flex: 1; min-width: 280px; }
+    input[type=url] {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+    }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: #041018;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    button.secondary { background: #314456; color: var(--text); }
+    @media (max-width: 960px) {
+      body { grid-template-columns: 1fr; }
+      #sidebar {
+        position: sticky;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      #sidebar .brand { width: 100%; margin-bottom: 0; }
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .panel h2 { margin: 0 0 10px; font-size: 15px; }
+    .batch { margin-bottom: 14px; }
+    .batch h3 { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+    .clip {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      background: #121820;
+    }
+    .clip.dragging { opacity: .55; }
+    .clip.drag-over { outline: 1px dashed var(--accent); }
+    .meta { color: var(--muted); font-size: 12px; }
+    .warn { color: var(--warn); margin: 8px 0; }
+    .error { color: var(--bad); margin: 8px 0; white-space: pre-wrap; }
+    .bar {
+      height: 8px;
+      background: #243041;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+    .bar > span { display: block; height: 100%; background: var(--ok); width: 0; }
+    video { width: 100%; max-height: 240px; margin-top: 8px; border-radius: 8px; background: #000; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .browse {
+      display: grid;
+      grid-template-columns: minmax(180px, 240px) 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 720px) { .browse { grid-template-columns: 1fr; } }
+    pre {
+      white-space: pre-wrap;
+      background: #121820;
+      border-radius: 8px;
+      padding: 10px;
+      max-height: calc(100vh - 180px);
+      overflow: auto;
+      font-size: 12px;
+      margin: 0;
+    }
+    .file-list button {
+      width: 100%;
+      margin: 4px 0;
+      text-align: left;
+      background: #243041;
+      color: var(--text);
+    }
+    .url-row { display: none; }
+    body.clipper-view .url-row { display: flex; }
+
+    .stepper {
+      display: none;
+      list-style: none;
+      margin: 0 0 16px;
+      padding: 0;
+      gap: 0;
+      align-items: stretch;
+    }
+    body.clipper-view .stepper { display: flex; }
+    .stepper li {
+      flex: 1;
+      position: relative;
+      padding: 12px 14px;
+      background: #121820;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .stepper li:first-child { border-radius: 10px 0 0 10px; }
+    .stepper li:last-child { border-radius: 0 10px 10px 0; }
+    .stepper li + li { border-left: 0; }
+    .stepper li.done { background: #1d3a2c; color: #9fe0bc; }
+    .stepper li.current { background: #1d3348; color: #cfe8ff; border-color: var(--accent); z-index: 1; }
+    .stepper li.clickable { cursor: pointer; }
+    .stepper li.clickable:hover { filter: brightness(1.08); }
+    .stepper .step-action {
+      margin-top: 8px;
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 600;
+    }
+    .download-actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .opus-summary {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #1d3348;
+      border: 1px solid var(--line);
+      color: #cfe8ff;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .download-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .download-row > input[type=checkbox] {
+      margin-top: 14px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+    .download-row .clip {
+      flex: 1;
+      min-width: 0;
+      margin-bottom: 0;
+    }
+
+    .top-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .top-toolbar .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .top-rail {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      min-height: 180px;
+    }
+    .top-rail .slot,
+    .top-rail .clip {
+      flex: 0 0 280px;
+      width: 280px;
+      margin-bottom: 0;
+      position: relative;
+    }
+    .top-rail .dismiss {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 999px;
+      background: #314456;
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1;
+    }
+    .top-rail .dismiss:hover { background: var(--bad); color: #fff; }
+    .top-rail .slot {
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      padding: 14px;
+      color: var(--muted);
+      background: #121820;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .top-rail .slot.drag-over { border-color: var(--accent); color: #cfe8ff; }
+    .candidate-board {
+      margin-top: 16px;
+      max-height: calc(100vh - 420px);
+      min-height: 240px;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #121820;
+    }
+    .candidate-board .clip { cursor: grab; }
+    .candidate-board .clip:active { cursor: grabbing; }
+    .clip.has-publish {
+      position: relative;
+    }
+    .publish-tip {
+      display: none;
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: calc(100% + 8px);
+      z-index: 8;
+      background: #0b121a;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
+      max-height: 220px;
+      overflow: auto;
+    }
+    .clip.has-publish:hover .publish-tip,
+    .clip.has-publish:focus-within .publish-tip {
+      display: block;
+    }
+    .publish-tip .label {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 4px;
+    }
+    #log {
+      margin-top: 16px;
+      max-height: 160px;
+      overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      background: #121820;
+      border-radius: 8px;
+      padding: 8px;
+      border: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body class="clipper-view">
+  <nav id="sidebar" aria-label="Desk">
+    <div class="brand">Video Clipper</div>
+    <a href="#clipper" data-view="clipper" class="active">Clipper</a>
+    <a href="#archive" data-view="archive">Archive</a>
+    <a href="#broll" data-view="broll">Broll</a>
+    <a href="#transcript" data-view="transcript">Transcript</a>
+  </nav>
+
+  <div class="shell">
+    <header>
+      <div>
+        <h1 id="pageTitle">Clipper</h1>
+        <div class="show" id="show">No show loaded yet.</div>
+      </div>
+      <div class="row url-row">
+        <input id="url" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+        <button id="startBtn" type="button" disabled>Start</button>
+        <button id="newProjectBtn" class="secondary" type="button" disabled>New project</button>
+      </div>
+    </header>
+
+    <main>
+      <ol class="stepper" id="stepper"></ol>
+
+      <section id="view-clipper" class="view active">
+        <div id="message"></div>
+
+        <section class="panel" id="panel-top5" style="display:none">
+          <div class="top-toolbar">
+            <h2 style="margin:0">Top 5</h2>
+            <div class="toolbar-actions">
+              <button id="clearBtn" class="secondary" type="button" disabled>Clear top 5</button>
+              <button id="confirmBtn" type="button" disabled>Confirm top 5</button>
+            </div>
+          </div>
+          <div class="top-rail" id="top5"></div>
+        </section>
+
+        <section class="panel" id="panel-candidates" style="margin-top:16px; display:none">
+          <h2>Candidates</h2>
+          <p class="meta">Drag a card into the Top 5 rail. Clips already chosen are hidden here.</p>
+          <div class="candidate-board" id="candidates"></div>
+        </section>
+
+        <section class="panel" id="panel-downloads" style="margin-top:16px; display:none">
+          <h2>Downloads</h2>
+          <div id="downloads"></div>
+          <div class="download-actions">
+            <button id="replaceBtn" class="secondary" type="button" disabled>Replace clips</button>
+            <button id="opusBtn" type="button" disabled>Run Opus for 0 clips</button>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-finished" style="margin-top:16px; display:none">
+          <h2>Opus finished</h2>
+          <div id="opusSummary" class="opus-summary" style="display:none"></div>
+          <div id="finished"></div>
+        </section>
+
+        <div id="log"></div>
+      </section>
+
+      <section id="view-archive" class="view">
+        <div class="browse">
+          <section class="panel">
+            <h2>Archive files</h2>
+            <div class="file-list" id="archives"></div>
+          </section>
+          <section class="panel">
+            <h2>Selected archive</h2>
+            <pre id="archiveView">Select an archive file.</pre>
+          </section>
+        </div>
+      </section>
+
+      <section id="view-broll" class="view">
+        <div class="browse">
+          <section class="panel">
+            <h2>B-roll files</h2>
+            <div class="file-list" id="broll"></div>
+          </section>
+          <section class="panel">
+            <h2>Selected B-roll</h2>
+            <pre id="brollView">B-roll appears after confirm.</pre>
+          </section>
+        </div>
+      </section>
+
+      <section id="view-transcript" class="view">
+        <section class="panel">
+          <h2>Transcript</h2>
+          <pre id="transcriptView">No transcript.txt yet.</pre>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const state = {
+      data: null,
+      view: "clipper",
+      dragId: null,
+      dragFrom: null,
+      opusSelected: new Set(),
+      opusTouched: false,
+    };
+
+    const TITLES = {
+      clipper: "Clipper",
+      archive: "Archive",
+      broll: "Broll",
+      transcript: "Transcript",
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    async function post(path, body) {
+      const res = await fetch(path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body || {}),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || res.statusText);
+      return data;
+    }
+
+    function showView(name) {
+      state.view = name;
+      document.body.classList.toggle("clipper-view", name === "clipper");
+      document.querySelectorAll("#sidebar a").forEach((link) => {
+        link.classList.toggle("active", link.dataset.view === name);
+      });
+      document.querySelectorAll(".view").forEach((view) => {
+        view.classList.toggle("active", view.id === `view-${name}`);
+      });
+      $("pageTitle").textContent = TITLES[name] || name;
+      if (name === "transcript") loadTranscript();
+      if (location.hash !== `#${name}`) history.replaceState(null, "", `#${name}`);
+    }
+
+    async function loadTranscript() {
+      if (!state.data || !state.data.transcript) {
+        $("transcriptView").textContent = "No transcript.txt yet.";
+        return;
+      }
+      try {
+        const res = await fetch("/files/transcript");
+        $("transcriptView").textContent = res.ok
+          ? await res.text()
+          : "Could not load transcript.txt.";
+      } catch (err) {
+        $("transcriptView").textContent = err.message;
+      }
+    }
+
+    function render(data) {
+      state.data = data;
+      const show = data.show || {};
+      const channel = show.channel || "";
+      const date = show.date || show.upload_date || "";
+      const url = data.url || show.url || "";
+      if (channel || url) {
+        $("show").innerHTML = `<strong>${escapeHtml(channel || "Unknown channel")}</strong>${date ? " · " + escapeHtml(date) : ""}${url ? `<br><a href="${escapeAttr(url)}" target="_blank" rel="noreferrer">${escapeHtml(url)}</a>` : ""}`;
+      } else {
+        $("show").innerHTML = "No show loaded yet.";
+      }
+      if (!url) $("url").value = "";
+      else if (!$("url").value) $("url").value = url;
+      updateHeaderActions(data);
+
+      const msg = [];
+      if (data.error) msg.push(`<div class="error">${escapeHtml(data.error)}</div>`);
+      if (data.warning) msg.push(`<div class="warn">${escapeHtml(data.warning)}</div>`);
+      if (data.busy) msg.push(`<div class="meta">Working… current step: ${escapeHtml(data.step)}</div>`);
+      $("message").innerHTML = msg.join("");
+
+      renderStepper(data);
+      $("clearBtn").disabled = !(data.step === "review" && !data.busy && (data.top5 || []).length);
+      $("confirmBtn").disabled = !(data.step === "review" && !data.busy && (data.top5 || []).length === 5);
+      const downloadSteps = ["downloading", "ready_for_opus"];
+      const opusSteps = ["opus", "done"];
+      const showReview = data.step === "review";
+      const showDownloads = downloadSteps.includes(data.step) || data.step === "confirming";
+      const showFinished = opusSteps.includes(data.step);
+      $("panel-top5").style.display = showReview ? "block" : "none";
+      $("panel-candidates").style.display = showReview ? "block" : "none";
+      if (showReview) {
+        renderTop(data.top5 || [], data);
+        renderCandidates(data.candidates || [], data);
+      }
+      $("panel-downloads").style.display = showDownloads ? "block" : "none";
+      $("panel-finished").style.display = showFinished ? "block" : "none";
+      if (showDownloads) renderDownloads(data.downloads || [], data);
+      if (showFinished) {
+        renderFinished(data.finished || []);
+        renderOpusSummary(data.opus_summary || null);
+      } else {
+        $("opusSummary").style.display = "none";
+      }
+      updateDownloadActions(data);
+      renderFiles("archives", data.archives || [], "archive");
+      renderFiles("broll", data.broll || [], "broll");
+      $("log").textContent = (data.log || []).join("\n");
+      $("log").scrollTop = $("log").scrollHeight;
+      if (state.view === "transcript") loadTranscript();
+    }
+
+    function projectStarted(data) {
+      return !!(data && data.step && data.step !== "idle");
+    }
+
+    function updateHeaderActions(data) {
+      const started = projectStarted(data);
+      const busy = !!(data && data.busy);
+      const hasUrl = $("url").value.trim().length > 0;
+      $("startBtn").disabled = busy || started || !hasUrl;
+      $("newProjectBtn").disabled = busy || !started;
+    }
+
+    function renderStepper(data) {
+      const steps = data.workflow || [];
+      $("stepper").innerHTML = steps.map((step) => {
+        const clickable = step.clickable === "true" || step.clickable === true;
+        const classes = [step.status, clickable ? "clickable" : ""].filter(Boolean).join(" ");
+        return `<li class="${escapeAttr(classes)}" data-step="${escapeAttr(step.id)}" data-clickable="${clickable ? "true" : "false"}"><div>${escapeHtml(step.label)}</div></li>`;
+      }).join("");
+
+      $("stepper").querySelectorAll("li[data-clickable='true']").forEach((item) => {
+        item.addEventListener("click", async (event) => {
+          if (event.target.closest("button")) return;
+          try {
+            const result = await post("/api/goto", { step: item.dataset.step });
+            render(result.state);
+          } catch (err) {
+            $("message").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+          }
+        });
+      });
+    }
+
+    function renderTop(clips, data) {
+      const editable = data.step === "review" && !data.busy;
+      const cards = clips.map((clip, index) => topCard(clip, index, editable)).join("");
+      const empties = Array.from({ length: Math.max(0, 5 - clips.length) }, (_, i) =>
+        `<div class="slot" data-slot="${clips.length + i}">Drop clip here</div>`
+      ).join("");
+      $("top5").innerHTML = cards + empties || '<div class="meta">Clear the rail or drag candidates here.</div>';
+      bindTopDropTargets(editable);
+      if (editable) {
+        $("top5").querySelectorAll("[data-dismiss]").forEach((btn) => {
+          btn.addEventListener("click", async (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            const clipId = btn.dataset.dismiss;
+            const next = (state.data.top5 || [])
+              .map((clip) => clip.clip_id)
+              .filter((id) => id !== clipId);
+            try {
+              const result = await post("/api/top", { clip_ids: next });
+              render(result.state);
+            } catch (err) {
+              $("message").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+            }
+          });
+        });
+      }
+    }
+
+    function topCard(clip, index, editable) {
+      return `
+        <div class="clip ${publishClass(clip)}" draggable="${editable ? "true" : "false"}" data-clip-id="${escapeAttr(clip.clip_id)}" data-from="top" data-index="${index}">
+          ${editable ? `<button type="button" class="dismiss" data-dismiss="${escapeAttr(clip.clip_id)}" title="Remove from Top 5" aria-label="Remove ${escapeAttr(clip.clip_id)} from Top 5">×</button>` : ""}
+          <strong>${escapeHtml(clip.clip_id)} · ${escapeHtml(clip.tier || "")}</strong>
+          <div>${escapeHtml(clip.title || "")}</div>
+          <div class="meta">${escapeHtml(clip.start || "")} → ${escapeHtml(clip.end || "")}${clip.duration ? ` (${Math.round(clip.duration)}s)` : ""}</div>
+          <div class="meta">Hook: ${escapeHtml(clip.hook || "")}</div>
+          <div class="meta">Payoff: ${escapeHtml(clip.payoff || "")}</div>
+          <div class="meta">Overlay: ${escapeHtml(clip.overlay || "")}</div>
+          ${publishTip(clip)}
+        </div>`;
+    }
+
+    function renderCandidates(groups, data) {
+      const editable = data.step === "review" && !data.busy;
+      $("candidates").innerHTML = groups.map((group) => `
+        <div class="batch">
+          <h3>Batch ${escapeHtml(group.batch)}</h3>
+          ${(group.clips || []).map((clip) => candidateCard(clip, editable)).join("")}
+        </div>
+      `).join("") || '<div class="meta">No candidates left outside the Top 5.</div>';
+      if (!editable) return;
+      $("candidates").querySelectorAll(".clip").forEach((card) => {
+        card.addEventListener("dragstart", (event) => {
+          state.dragId = card.dataset.clipId;
+          state.dragFrom = "candidate";
+          card.classList.add("dragging");
+          event.dataTransfer.setData("text/plain", card.dataset.clipId);
+          event.dataTransfer.effectAllowed = "move";
+        });
+        card.addEventListener("dragend", () => card.classList.remove("dragging"));
+      });
+    }
+
+    function candidateCard(clip, editable) {
+      return `
+        <div class="clip ${publishClass(clip)}" draggable="${editable ? "true" : "false"}" data-clip-id="${escapeAttr(clip.clip_id)}" data-from="candidate">
+          <strong>${escapeHtml(clip.clip_id)} · ${escapeHtml(clip.tier || "")}</strong>
+          <div>${escapeHtml(clip.title || "")}</div>
+          <div class="meta">${escapeHtml(clip.start || "")} → ${escapeHtml(clip.end || "")}${clip.duration ? ` (${Math.round(clip.duration)}s)` : ""}</div>
+          <div class="meta">Hook: ${escapeHtml(clip.hook || "")}</div>
+          <div class="meta">Payoff: ${escapeHtml(clip.payoff || "")}</div>
+          <div class="meta">Overlay: ${escapeHtml(clip.overlay || "")}</div>
+          ${publishTip(clip)}
+        </div>`;
+    }
+
+    function publishClass(clip) {
+      return clip.description || clip.comment_question ? "has-publish" : "";
+    }
+
+    function publishTip(clip) {
+      if (!clip.description && !clip.comment_question) return "";
+      return `
+        <div class="publish-tip">
+          ${clip.description ? `<div class="label">Description</div><div class="meta">${escapeHtml(clip.description)}</div>` : ""}
+          ${clip.comment_question ? `<div class="label" style="margin-top:8px">Comment</div><div class="meta">${escapeHtml(clip.comment_question)}</div>` : ""}
+        </div>`;
+    }
+
+    function bindTopDropTargets(editable) {
+      if (!editable) return;
+      $("top5").querySelectorAll(".clip, .slot").forEach((target) => {
+        if (target.classList.contains("clip")) {
+          target.addEventListener("dragstart", (event) => {
+            state.dragId = target.dataset.clipId;
+            state.dragFrom = "top";
+            target.classList.add("dragging");
+            event.dataTransfer.setData("text/plain", target.dataset.clipId);
+            event.dataTransfer.effectAllowed = "move";
+          });
+          target.addEventListener("dragend", () => target.classList.remove("dragging"));
+        }
+        target.addEventListener("dragover", (event) => {
+          event.preventDefault();
+          target.classList.add("drag-over");
+        });
+        target.addEventListener("dragleave", () => target.classList.remove("drag-over"));
+        target.addEventListener("drop", async (event) => {
+          event.preventDefault();
+          target.classList.remove("drag-over");
+          const clipId = event.dataTransfer.getData("text/plain") || state.dragId;
+          if (!clipId) return;
+          const current = (state.data.top5 || []).map((clip) => clip.clip_id);
+          let next = current.filter((id) => id !== clipId);
+          if (target.classList.contains("slot")) {
+            if (next.length >= 5) return;
+            next.push(clipId);
+          } else {
+            const index = Number(target.dataset.index);
+            const replaced = current[index];
+            next = current.slice();
+            if (state.dragFrom === "top") {
+              const from = current.indexOf(clipId);
+              if (from >= 0) {
+                next.splice(from, 1);
+                next.splice(index, 0, clipId);
+              }
+            } else {
+              next[index] = clipId;
+              next = next.filter((id, i) => id !== clipId || i === index);
+            }
+            if (replaced && replaced !== clipId && state.dragFrom === "candidate") {
+              // replaced clip returns to candidates automatically via filtering
+            }
+          }
+          next = next.filter(Boolean).slice(0, 5);
+          try {
+            const result = await post("/api/top", { clip_ids: next });
+            render(result.state);
+          } catch (err) {
+            $("message").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+          }
+        });
+      });
+
+      $("candidates").ondragover = (event) => event.preventDefault();
+      $("candidates").ondrop = async (event) => {
+        event.preventDefault();
+        if (state.dragFrom !== "top") return;
+        const clipId = event.dataTransfer.getData("text/plain") || state.dragId;
+        const next = (state.data.top5 || []).map((clip) => clip.clip_id).filter((id) => id !== clipId);
+        try {
+          const result = await post("/api/top", { clip_ids: next });
+          render(result.state);
+        } catch (err) {
+          $("message").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+        }
+      };
+    }
+
+    function syncOpusSelection(items) {
+      const readyIds = items.filter((item) => item.ready && item.file && item.clip_id).map((item) => item.clip_id);
+      const readySet = new Set(readyIds);
+      for (const id of [...state.opusSelected]) {
+        if (!readySet.has(id)) state.opusSelected.delete(id);
+      }
+      if (!readyIds.length) {
+        state.opusTouched = false;
+        return;
+      }
+      if (!state.opusTouched) {
+        readyIds.forEach((id) => state.opusSelected.add(id));
+      }
+    }
+
+    function updateDownloadActions(data) {
+      const readyCount = (data.downloads || []).filter((item) => item.ready && item.file).length;
+      const selected = state.opusSelected.size;
+      const onDownload = data.step === "ready_for_opus" && !data.busy;
+      const label = selected === 1 ? "Run Opus for 1 clip" : `Run Opus for ${selected} clips`;
+      $("opusBtn").textContent = label;
+      $("opusBtn").disabled = !(onDownload && readyCount > 0 && selected > 0);
+      $("replaceBtn").disabled = !(onDownload && readyCount > 0 && selected < readyCount);
+    }
+
+    function renderOpusSummary(summary) {
+      const box = $("opusSummary");
+      if (!summary) {
+        box.style.display = "none";
+        box.innerHTML = "";
+        return;
+      }
+      const lines = [`Finished ${summary.clips || 0} clip(s) with Opus.`];
+      if (summary.uncapped) {
+        lines.push("Account is uncapped — no monthly credit balance to report.");
+      } else {
+        if (summary.credits_used != null) {
+          lines.push(`Credits used this run: ${summary.credits_used}.`);
+        }
+        if (summary.credits_remaining != null) {
+          lines.push(`Credits remaining: ${summary.credits_remaining}.`);
+        }
+        if (summary.reset_at) {
+          lines.push(`Resets: ${summary.reset_at}.`);
+        }
+      }
+      box.innerHTML = lines.map((line) => `<div>${escapeHtml(line)}</div>`).join("");
+      box.style.display = "block";
+    }
+
+    function renderDownloads(items, data) {
+      syncOpusSelection(items);
+      $("downloads").innerHTML = items.map((item) => {
+        const src = item.ready && item.file ? `/media/raw/${encodeURIComponent(item.file.split("/").pop())}` : "";
+        const id = item.clip_id || "";
+        const checked = state.opusSelected.has(id) ? "checked" : "";
+        const disabled = !(item.ready && item.file) || data.busy ? "disabled" : "";
+        return `
+          <div class="download-row">
+            <input type="checkbox" data-clip-id="${escapeAttr(id)}" ${checked} ${disabled} aria-label="Select clip ${escapeAttr(id)} for Opus">
+            <div class="clip">
+              <strong>${escapeHtml(id)}</strong> ${escapeHtml(item.title || "")}
+              <div class="bar"><span style="width:${Math.min(100, item.percent || 0)}%"></span></div>
+              <div class="meta">${Math.round(item.percent || 0)}%${item.file ? " · " + escapeHtml(item.file) : ""}</div>
+              ${src ? `<video controls src="${src}"></video>` : ""}
+            </div>
+          </div>`;
+      }).join("") || '<div class="meta">Downloads start after you confirm the top 5.</div>';
+      $("downloads").querySelectorAll("input[type=checkbox]").forEach((box) => {
+        box.addEventListener("change", () => {
+          state.opusTouched = true;
+          const clipId = box.dataset.clipId;
+          if (box.checked) state.opusSelected.add(clipId);
+          else state.opusSelected.delete(clipId);
+          updateDownloadActions(state.data || data);
+        });
+      });
+      updateDownloadActions(data);
+    }
+
+    function renderFinished(items) {
+      $("finished").innerHTML = items.map((item) => {
+        const name = (item.file || "").split("/").pop();
+        const src = item.ready && name ? `/media/finished/${encodeURIComponent(name)}` : "";
+        return `
+          <div class="clip">
+            <strong>${escapeHtml(name || item.file || "")}</strong>
+            <div class="bar"><span style="width:${Math.min(100, item.percent || (item.ready ? 100 : 0))}%"></span></div>
+            ${src ? `<video controls src="${src}"></video><div class="meta"><a href="${src}" download>Download</a></div>` : ""}
+          </div>`;
+      }).join("") || '<div class="meta">Finished Opus clips appear here.</div>';
+    }
+
+    function renderFiles(id, names, kind) {
+      $(id).innerHTML = names.map((name) =>
+        `<button type="button" data-kind="${kind}" data-name="${escapeAttr(name)}">${escapeHtml(name)}</button>`
+      ).join("") || `<div class="meta">No ${kind} files yet.</div>`;
+      $(id).querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const kind = btn.dataset.kind;
+          const name = btn.dataset.name;
+          const res = await fetch(`/files/${kind}/${encodeURIComponent(name)}`);
+          const text = await res.text();
+          $(kind === "archive" ? "archiveView" : "brollView").textContent = text;
+        });
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+    function escapeAttr(value) {
+      return escapeHtml(value).replaceAll("'", "&#39;");
+    }
+
+    document.querySelectorAll("#sidebar a").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        showView(link.dataset.view);
+      });
+    });
+
+    $("url").addEventListener("input", () => updateHeaderActions(state.data || { step: "idle" }));
+
+    $("startBtn").addEventListener("click", async () => {
+      try {
+        showView("clipper");
+        $("startBtn").disabled = true;
+        const result = await post("/api/start", { url: $("url").value.trim() });
+        render(result.state);
+      } catch (err) {
+        updateHeaderActions(state.data || { step: "idle" });
+        $("message").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    $("newProjectBtn").addEventListener("click", async () => {
+      const ok = window.confirm(
+        "Start a new project? This archives the current top 5 when possible and deletes working clipper files (manifests, transcript, broll, and clips). Archive history is kept."
+      );
+      if (!ok) return;
+      try {
+        state.opusSelected = new Set();
+        state.opusTouched = false;
+        $("newProjectBtn").disabled = true;
+        await post("/api/new-project", {});
+        $("url").value = "";
+        $("show").innerHTML = "No show loaded yet.";
+        // Full reload so stepper, panels, and show identity reset cleanly.
+        location.hash = "#clipper";
+        location.reload();
+      } catch (err) {
+        updateHeaderActions(state.data || { step: "idle" });
+        $("message").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    $("clearBtn").addEventListener("click", async () => {
+      try {
+        const result = await post("/api/clear", {});
+        render(result.state);
+      } catch (err) {
+        $("message").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    $("confirmBtn").addEventListener("click", async () => {
+      try {
+        const result = await post("/api/confirm", {});
+        render(result.state);
+      } catch (err) {
+        $("message").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    $("opusBtn").addEventListener("click", async () => {
+      try {
+        const result = await post("/api/opus", { clip_ids: [...state.opusSelected] });
+        render(result.state);
+      } catch (err) {
+        $("message").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    $("replaceBtn").addEventListener("click", async () => {
+      try {
+        const result = await post("/api/replace", { keep_ids: [...state.opusSelected] });
+        state.opusTouched = false;
+        state.opusSelected = new Set();
+        render(result.state);
+      } catch (err) {
+        $("message").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    const events = new EventSource("/api/events");
+    events.onmessage = (msg) => {
+      const event = JSON.parse(msg.data);
+      if (event.state) render(event.state);
+      else if (event.type === "log" && state.data) {
+        state.data.log = (state.data.log || []).concat([event.line]);
+        $("log").textContent = state.data.log.join("\n");
+        $("log").scrollTop = $("log").scrollHeight;
+      }
+    };
+
+    const initial = (location.hash || "#clipper").replace("#", "");
+    showView(TITLES[initial] ? initial : "clipper");
+    fetch("/api/state").then((r) => r.json()).then(render);
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+## Batch 4
+
+### Clip 4.1 — TIER 1 (Micro): The South Showed Up — Why Dickens Wants the DNC
+- Slicing Range: [01:44:05] to [01:45:33] (~88s)
+- Hook Line (0-3s): "The South really showed up."
+- Payoff Line: "And if you invest in us, good things happen."
+- Top-of-Screen Context Overlay: "Mayor Dickens calls out DNC over skipping Atlanta"
+
+### Clip 4.2 — TIER 1 (Micro): Black Tsunami — Dems Must Win the South
+- Slicing Range: [01:45:46] to [01:46:36] (~50s)
+- Hook Line (0-3s): "I I call it the black tsunami, not the blue tsunami."
+- Payoff Line: "They will not be able to win the presidency unless they win in the South."
+- Top-of-Screen Context Overlay: "Why Democrats cannot win without the South"
+
+### Clip 4.3 — TIER 1 (Micro): What's Next With Zero Black Women?
+- Slicing Range: [01:48:30] to [01:49:22] (~52s)
+- Hook Line (0-3s): "How the hell do you have a conference talking about what's next and not one black woman speaker there?"
+- Payoff Line: "That's 72 electoral college votes between those two states."
+- Top-of-Screen Context Overlay: "Texas voice confronts Democrats over missing black women"
+
+### Clip 4.4 — TIER 1 (Micro): Believe in Black Women — Kesha's Georgia Wave
+- Slicing Range: [01:49:21] to [01:50:16] (~55s)
+- Hook Line (0-3s): "Yeah, you better learn how to believe in data and believe what you seeing with your own eyes."
+- Payoff Line: "They organized, they mobilized, and we right behind them."
+- Top-of-Screen Context Overlay: "'Believe in black women' — Dickens on Georgia wins"
+
+### Clip 4.5 — TIER 1 (Micro): Entrepreneurship Is Not Glamorous
+- Slicing Range: [02:11:04] to [02:12:19] (~75s)
+- Hook Line (0-3s): "I think one of the big misconceptions is I think that entre being an entrepreneur is glamorous."
+- Payoff Line: "that you have on that can help you grow your business."
+- Top-of-Screen Context Overlay: "Black Friday vendors bust the entrepreneur glamour myth"
+
+### Clip 4.6 — TIER 2 (Deep-Dive): Choosing to Lose — South, Black Women, and 2028
+- Slicing Range: [01:50:51] to [01:52:49] (~118s)
+- Hook Line (0-3s): "And this is the fruit that comes off of that tree that she planted."
+- Payoff Line: "That's how late it was. That's how late."
+- Top-of-Screen Context Overlay: "What everyone missed about Democrats and Southern voters"
+
+### Clip 4.7 — TIER 2 (Deep-Dive): Essence Fest Eyes Atlanta — Clean Sheet or No Deal
+- Slicing Range: [01:58:11] to [02:01:11] (~180s)
+- Hook Line (0-3s): "that Essencefest will not be returning there."
+- Payoff Line: "You can't come to Atlanta with somebody looking for you from New Orleans."
+- Top-of-Screen Context Overlay: "Mayor Dickens confronts Essence Fest over unpaid vendors"
