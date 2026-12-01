@@ -85,14 +85,37 @@ Write only ./top_5_manifest.txt. Keep each selected clip in its original format,
 - Description: A high-converting YouTube Shorts description adhering to this exact 4-part structure on one single line:
   1. 3 to 5 searchable hashtags with no spaces (e.g., #JoyReid #ByronDonalds #FloridaPolitics #BlackVoters).
   2. A sharp, 1 to 2 sentence high-stakes editorial summary of the central clash or revelation (avoid passive language like "she talks about" or "she traces that idea").
-  3. Source credit with the program/creator handle: "Via @[ShowOrHostHandle]".
-  4. Channel sign-off tagline: "Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Like & share to join the conversation."
+  3. Source credit: Map the source clip to its exact handle from this list ONLY: "Via @TheJoyReidShow", "Via @TheDonLemonShow", "Via @rolandsmartin", or "Via @NativeLandPod". If the clip source is not explicitly one of these four, output: "Via @[ShowOrHostHandle]".
+  4. Channel sign-off tagline: "Like, Share & Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Join in on the conversations that matter to our community!"
 
-- Comment Question: A provocative, community-focused editorial debate prompt designed to drive immediate comments. Use town-hall or debate-stage framing:
-  * Frame choices or consequences directly (e.g., "Is [Action A] a strategic betrayal or simple political reality?" or "Where does accountability lie when [Condition] happens?").
-  * Never ask generic questions like "What do you think?" or passive questions like "What is the strategist missing?".
-  * Make the viewer pick a stance, identify a solution, or challenge the premise raised in the clip.
-  
+- Comment Question: A high-engagement, culturally grounded pinned comment (under 30 words) that forces viewers to take a stand.
+  - Structure (Two Beats):
+    1. Beat 1 (The Anchor): Ground the prompt in the exact person, quote, target, or contradiction shown in the clip using direct, conversational language.
+    2. Beat 2 (The Turn): Force a hard choice, a reality check, or an active verdict.
+  - Rules of Engagement:
+    - Voice: Natural, direct, and conversational—like a sharp barbershop debate or group chat, NOT a cable news moderator or policy essay.
+    - Ban academic filler: Banish terms like "institutional norms," "chilling message," "velvet rope," or "policy implications."
+    - Ban rigid teleprompter formulas: Avoid the stiff "Is [X]—or [Y]?" multi-clause format.
+  - Selection: Choose ONE of the following three dynamics that fits the clip best:
+
+    * Type A: The Reality Check / Motive Callout
+      (Anchor the speaker's claim -> Ask if it's truth, spin, or out of touch)
+      Examples:
+      - "Byron Donalds claims Florida's policies are expanding economic opportunity for Black families. Real talk: does anyone on the ground actually see that happening?"
+      - "Nina Turner called out party leadership for accepting massive donor checks while working people struggle with rent. Is she telling hard truths, or is this bad strategy?"
+
+    * Type B: The Accountability / Line in the Sand
+      (Anchor the specific action/clash -> Force the viewer to allocate blame or set the line)
+      Examples:
+      - "Scott Colom went straight into a Trump rally to talk kitchen-table economics with voters. Should every challenger be doing this, or is this a waste of energy?"
+      - "Angela Rye laid out the receipts on Byron Donalds' voting record on live air. Did he actually defend his stance, or did he just talk around the facts?"
+
+    * Type C: The Hard Verdict / Forced Stance
+      (Anchor the core ideological clash -> Make the audience pick a side or declare the winner)
+      Examples:
+      - "Mamdani says working people can't afford to wait two more years for leadership to figure this out. Agree or disagree: the current strategy has completely failed."
+      - "Who had the stronger case in this exchange: Roland Martin calling for immediate accountability, or the panel urging patience?  
+
 ## Batch N
 ### Clip N.N — TIER 1 (Micro): Title
 - Slicing Range: [HH:MM:SS] to [HH:MM:SS] (~XXs)

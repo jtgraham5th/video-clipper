@@ -1,175 +1,175 @@
 ## Batch 1
 
-### Clip 1.1 — TIER 1 (Micro): Black-Owned Media Can't Be Scared
-- Slicing Range: [00:04:16] to [00:04:51] (~35s)
-- Hook Line (0-3s): "See this difference between Black Star Network and Blackown Media and something like CNN."
-- Payoff Line: "Bring your eyeballs home. You dig?"
-- Top-of-Screen Context Overlay: "What everyone missed about Black Star versus CNN"
+### Clip 1.1 — TIER 1 (Micro): Monday Corruption Rundown
+- Slicing Range: [00:01:38] to [00:02:18] (~40s)
+- Hook Line (0-3s): "Tonight on the show, uh we're going to talk uh about the absolute corruption"
+- Payoff Line: "So happy Cyber Monday to everyone."
+- Top-of-Screen Context Overlay: "Joy Reid previews Trump corruption and Cyber Monday show"
 
-### Clip 1.2 — TIER 1 (Micro): Essence Fest Leaves New Orleans
-- Slicing Range: [00:21:18] to [00:22:16] (~58s)
-- Hook Line (0-3s): "Essence Fest, which started in New Orleans, will no longer be there."
-- Payoff Line: "At the same time, I've always said that here in the city of New Orleans, we will continue to have a black cultural fest on Fourth of July weekend."
-- Top-of-Screen Context Overlay: "Why New Orleans is panicking over Essence Fest exit"
+### Clip 1.2 — TIER 1 (Micro): Aura Frames Cyber Monday
+- Slicing Range: [00:03:29] to [00:04:27] (~58s)
+- Hook Line (0-3s): "Aura Frames gives you the ability to really enjoy your memories"
+- Payoff Line: "Promo code joy. You can support the show by mentioning us at checkout."
+- Top-of-Screen Context Overlay: "'Promo code joy' — Joy Reid on Aura Frames deal"
 
-### Clip 1.3 — TIER 1 (Micro): The Festival Was Essence's Cash Cow
-- Slicing Range: [00:28:05] to [00:28:52] (~47s)
-- Hook Line (0-3s): "Folks, Essence Festival is responsible for 90% of the revenue of Essence Communications."
-- Payoff Line: "They did not have a product really outside of that."
-- Top-of-Screen Context Overlay: "What everyone missed about Essence's real business model"
+### Clip 1.3 — TIER 1 (Micro): Drudge Says He's Back
+- Slicing Range: [00:04:52] to [00:05:32] (~40s)
+- Hook Line (0-3s): "He's back. Of course, talking about Jensen Hang from Nvidia."
+- Payoff Line: "was actually really kind of frightening."
+- Top-of-Screen Context Overlay: "What everyone missed about Drudge's Jensen Huang headline"
 
-### Clip 1.4 — TIER 1 (Micro): DEI Money Dried Up
-- Slicing Range: [00:29:13] to [00:29:47] (~34s)
-- Hook Line (0-3s): "Well, guess what? That lasted 2022, 23, 24—boom, anti-DEI hits in 2025."
-- Payoff Line: "So, you begin to see the financial pressures."
-- Top-of-Screen Context Overlay: "Why Essence Fest is facing backlash over sponsorship cuts"
+### Clip 1.4 — TIER 1 (Micro): You're Not the Real Customer
+- Slicing Range: [00:06:21] to [00:07:12] (~51s)
+- Hook Line (0-3s): "The real customer here is not you."
+- Payoff Line: "ephemeral product whose customer is the government."
+- Top-of-Screen Context Overlay: "Joy Reid calls out who really pays for free AI"
 
-### Clip 1.5 — TIER 1 (Micro): Vendors Didn't Get Paid
-- Slicing Range: [00:30:41] to [00:31:20] (~39s)
-- Hook Line (0-3s): "The big criticism of folks in New Orleans was that Essence was not paying its vendors."
-- Payoff Line: "Well, no deal has been signed. Nothing has been signed by Atlanta."
-- Top-of-Screen Context Overlay: "New Orleans calls out Essence over unpaid vendor checks"
+### Clip 1.5 — TIER 1 (Micro): Trump Brags He Made the Call
+- Slicing Range: [00:07:18] to [00:08:45] (~87s)
+- Hook Line (0-3s): "he bragged about doing something that really should be illegal."
+- Payoff Line: "I felt very strongly that he should come back"
+- Top-of-Screen Context Overlay: "Joy Reid confronts Trump over illegal Nvidia board meddling"
 
-### Clip 1.6 — TIER 2 (Deep-Dive): Mayor Marino Ends the Partnership
-- Slicing Range: [00:21:58] to [00:23:51] (~113s)
-- Hook Line (0-3s): "It's been hard to resolve some of the issues that we've had with Sundown Media, the producers of Essence."
-- Payoff Line: "Music component for sure—that's always a key part of it with major national talent."
-- Top-of-Screen Context Overlay: "'Going separate ways' — Mayor Marino on Essence split"
+### Clip 1.6 — TIER 2 (Deep-Dive): Who Is They?
+- Slicing Range: [00:10:34] to [00:12:18] (~104s)
+- Hook Line (0-3s): "Who is they? You run the government, you [ __ ]"
+- Payoff Line: "And so this is where we're at."
+- Top-of-Screen Context Overlay: "Joy Reid breaks down Trump's on-air Nvidia confession"
 
-### Clip 1.7 — TIER 2 (Deep-Dive): From Magazine Party to Corporate Lifeline
-- Slicing Range: [00:26:59] to [00:29:19] (~140s)
-- Hook Line (0-3s): "Essence Fest started as a one-year celebration of Essence magazine and then it evolved into Essence Music Festival."
-- Payoff Line: "They were the largest live event in the country—not Black largest live event, period."
-- Top-of-Screen Context Overlay: "What everyone missed about Essence Fest's thirty-year rise"
+### Clip 1.7 — TIER 2 (Deep-Dive): Control Fraud in the White House
+- Slicing Range: [00:22:37] to [00:24:48] (~131s)
+- Hook Line (0-3s): "This is the Trump crime enterprise."
+- Payoff Line: "an enterprise so that you can run it as a fraud and enrich yourself."
+- Top-of-Screen Context Overlay: "David Cay Johnston on Trump and white-collar control fraud"
 
 ## Batch 2
 
-### Clip 2.1 — TIER 1 (Micro): November Still Waiting on Essence
-- Slicing Range: [00:38:36] to [00:39:12] (~36s)
-- Hook Line (0-3s): "that even up until today, Essence simply had not paid vendors."
-- Payoff Line: "It's November and it was over in July."
-- Top-of-Screen Context Overlay: "Why New Orleans is facing backlash over unpaid vendors"
+### Clip 2.1 — TIER 1 (Micro): Patel Stands Firm on Epstein Suicide
+- Slicing Range: [00:29:17] to [00:30:03] (~46s)
+- Hook Line (0-3s): "before I let you guys go I got to ask Director Patel um you had this forensic expert has become the latest to claim"
+- Payoff Line: "Yes. Yes, it is."
+- Top-of-Screen Context Overlay: "Reporter confronts Patel over Epstein murder claims"
 
-### Clip 2.2 — TIER 1 (Micro): Locals Frozen Out After the Money Grab
-- Slicing Range: [00:38:00] to [00:38:34] (~34s)
-- Hook Line (0-3s): "local people said wait a minute you're freezing us out of this."
-- Payoff Line: "local businesses, local folks who were saying we're being shut out."
-- Top-of-Screen Context Overlay: "What everyone missed about Essence Fest's vendor zones"
+### Clip 2.2 — TIER 1 (Micro): The Accuser the Newsroom Waved Away
+- Slicing Range: [00:30:12] to [00:30:56] (~44s)
+- Hook Line (0-3s): "There is an active accuser."
+- Payoff Line: "than there was to this."
+- Top-of-Screen Context Overlay: "Why TV barely covered Dr. Portnoff's Trump claims"
 
-### Clip 2.3 — TIER 1 (Micro): December 9 Replacement Festival
-- Slicing Range: [00:41:56] to [00:42:48] (~52s)
-- Hook Line (0-3s): "They said that on December 9th, the city of New Orleans and our tourism leaders will announce a new worldclass festival celebrating black culture over the Fourth of July weekend."
-- Payoff Line: "which is probably the truth, you know."
-- Top-of-Screen Context Overlay: "Why New Orleans panicking over Essence Fest leaving town"
+### Clip 2.3 — TIER 1 (Micro): Flo Knows You — The Story Doesn't
+- Slicing Range: [00:31:24] to [00:32:10] (~46s)
+- Hook Line (0-3s): "there's a difference, very important difference between news and advertising."
+- Payoff Line: "you get lost in these things."
+- Top-of-Screen Context Overlay: "What everyone missed about Flo versus Epstein news"
 
-### Clip 2.4 — TIER 1 (Micro): Panel — The End of Essence in NOLA
-- Slicing Range: [00:50:38] to [00:51:12] (~34s)
-- Hook Line (0-3s): "what we're now seeing is the end of Essence Festival in the city of New Orleans."
-- Payoff Line: "now find ourselves in."
-- Top-of-Screen Context Overlay: "Roland's panel confronts Essence over corporate sponsor pullback"
+### Clip 2.4 — TIER 1 (Micro): A Nine-Year-Old's Christmas List
+- Slicing Range: [00:40:36] to [00:41:12] (~36s)
+- Hook Line (0-3s): "the first thing he wants is an immigration lawyer."
+- Payoff Line: "And God bless Miss Rachel."
+- Top-of-Screen Context Overlay: "'Immigration lawyer first' — child's Christmas list"
 
-### Clip 2.5 — TIER 1 (Micro): Hotel Collapse Then LeBron Checks In
-- Slicing Range: [00:48:47] to [00:49:35] (~48s)
-- Hook Line (0-3s): "In 2019, uh, this is the year before COVID, the hotel occupancy was 91.2%."
-- Payoff Line: "But hopefully the next time we see you in New Orleans, we'll connect, brother."
-- Top-of-Screen Context Overlay: "Why New Orleans is facing backlash over Essence fallout"
+### Clip 2.5 — TIER 1 (Micro): Ethics Off the Table, Allies Go Quiet
+- Slicing Range: [00:37:26] to [00:38:41] (~75s)
+- Hook Line (0-3s): "Donald Trump basically said to corporate America, ethics do not matter."
+- Payoff Line: "That is not a good thing for our safety."
+- Top-of-Screen Context Overlay: "Why allies may stop sharing intel with Trump"
 
-### Clip 2.6 — TIER 2 (Deep-Dive): Shut Out, Unpaid, Maybe Run Its Course
-- Slicing Range: [00:38:26] to [00:40:29] (~123s)
-- Hook Line (0-3s): "local businesses, local folks who were saying we're being shut out."
-- Payoff Line: "they probably should go somewhere else."
-- Top-of-Screen Context Overlay: "Why Essence is facing backlash over unpaid New Orleans vendors"
+### Clip 2.6 — TIER 2 (Deep-Dive): Unredacted Questions From Zorro to the Regime
+- Slicing Range: [00:33:36] to [00:35:39] (~123s)
+- Hook Line (0-3s): "the Epstein files, it's difficult to keep them in the news without new developments."
+- Payoff Line: "money they can steal is unlimited."
+- Top-of-Screen Context Overlay: "What everyone missed about Zorro Ranch and Epstein acid"
 
-### Clip 2.7 — TIER 2 (Deep-Dive): Same Check, White Team Lead, Thirty Seconds
-- Slicing Range: [00:59:43] to [01:02:37] (~174s)
-- Hook Line (0-3s): "I get there, I walk in the banker, who's actually my client."
-- Payoff Line: "Proceed to the teller desk. We'll cash it for you."
-- Top-of-Screen Context Overlay: "Black realtor confronts Prosperity Bank over refused check"
+### Clip 2.7 — TIER 2 (Deep-Dive): Giving Tuesday Isn't Equal — Give Black
+- Slicing Range: [00:43:07] to [00:45:44] (~157s)
+- Hook Line (0-3s): "not all giving is very equal or equitable."
+- Payoff Line: "our communities thriving."
+- Top-of-Screen Context Overlay: "Bethia Carter on uneven Giving Tuesday dollars"
 
 ## Batch 3
 
-### Clip 3.1 — TIER 1 (Micro): Black Forward — Jim Crow 2.0
-- Slicing Range: [01:09:38] to [01:10:38] (~60s)
-- Hook Line (0-3s): "You are about to see a economic calamity come down in black America."
-- Payoff Line: "this is the moment."
-- Top-of-Screen Context Overlay: "‘Jim Crow 2.0’ — Roland Martin on Black Forward book"
+### Clip 3.1 — TIER 1 (Micro): Freedom Does Not Protect Itself
+- Slicing Range: [00:56:42] to [00:57:21] (~39s)
+- Hook Line (0-3s): "Freedom does not protect itself."
+- Payoff Line: "simply because they do not share someone else's faith."
+- Top-of-Screen Context Overlay: "'Freedom does not protect itself' — Joy Reid on FFRF"
 
-### Clip 3.2 — TIER 1 (Micro): Town Hall — “Still Look European”
-- Slicing Range: [01:11:48] to [01:13:02] (~74s)
-- Hook Line (0-3s): "Today, Poland and Hungary are the only two member states who still look European."
-- Payoff Line: "Now I can't control people in Europe."
-- Top-of-Screen Context Overlay: "Attendee confronts Senator Scott on borders and faith"
+### Clip 3.2 — TIER 1 (Micro): Black Voters Matter Leaves It All on the Table
+- Slicing Range: [00:58:24] to [00:59:05] (~41s)
+- Hook Line (0-3s): "Black Voters Matter Fund, a fantastic organization that also gives money."
+- Payoff Line: "they leave it all on the table to make sure that people have the right to vote."
+- Top-of-Screen Context Overlay: "What everyone missed about Black Voters Matter's Giving Tuesday model"
 
-### Clip 3.3 — TIER 1 (Micro): Mississippi Kids — SNAP Cuts
-- Slicing Range: [01:13:33] to [01:14:36] (~65s)
-- Hook Line (0-3s): "children in Mississippi go to bed hungry."
-- Payoff Line: "to move our economy forward is jobs."
-- Top-of-Screen Context Overlay: "Voter calls out Scott over historic SNAP cuts"
+### Clip 3.3 — TIER 1 (Micro): What Reproductive Autonomy Looks Like in Practice
+- Slicing Range: [01:02:01] to [01:02:56] (~55s)
+- Hook Line (0-3s): "Women making health care decisions for themselves."
+- Payoff Line: "That's what reproductive autonomy looks like when it's put into practice."
+- Top-of-Screen Context Overlay: "Joy Reid on MSI United and women's chosen contraception"
 
-### Clip 3.4 — TIER 1 (Micro): Run Where Democrats Don’t
-- Slicing Range: [01:16:05] to [01:17:10] (~67s)
-- Hook Line (0-3s): "What advice would you give to a person who is standing up to run for one of those previously uncontested seats?"
-- Payoff Line: "That would be my advice."
-- Top-of-Screen Context Overlay: "Lex Scott advises first-time candidates in red districts"
+### Clip 3.4 — TIER 1 (Micro): Spain's Snap Election Went Sideways
+- Slicing Range: [01:03:59] to [01:05:13] (~74s)
+- Hook Line (0-3s): "Sanchez, uh, called for snap elections and it went sideways big time."
+- Payoff Line: "party and the farright Vox won a comfortable majority in today's election."
+- Top-of-Screen Context Overlay: "Why Pedro Sanchez is facing backlash over snap elections"
 
-### Clip 3.5 — TIER 1 (Micro): Tyree House — “No Reason at All”
-- Slicing Range: [01:22:56] to [01:23:52] (~58s)
-- Hook Line (0-3s): "it was no reason, no reason at all for this to happen to him."
-- Payoff Line: "You took my son and you have no reason to explain to me why."
-- Top-of-Screen Context Overlay: "‘No reason at all’ — Tyree House’s mother speaks"
+### Clip 3.5 — TIER 1 (Micro): Vox, the Roman Salute, and Anti-Immigrant Spain
+- Slicing Range: [01:07:15] to [01:08:29] (~74s)
+- Hook Line (0-3s): "came out and were like it's the immigrants fault."
+- Payoff Line: "secretary general of Vox, this far right-wing vehemently anti-immigrant party."
+- Top-of-Screen Context Overlay: "Joy Reid confronts Vox over Spain's far-right election surge"
 
-### Clip 3.6 — TIER 2 (Deep-Dive): Gerald Griggs — Police Narrative vs. Witnesses
-- Slicing Range: [01:24:07] to [01:26:20] (~133s)
-- Hook Line (0-3s): "You chase someone, you shoot them in the back."
-- Payoff Line: "explain to her what happened to her child."
-- Top-of-Screen Context Overlay: "Attorney Gerald Griggs disputes Henry County police account"
+### Clip 3.6 — TIER 2 (Deep-Dive): Spain's Collapse Mirrored Brexit Before Trump
+- Slicing Range: [01:09:00] to [01:11:11] (~131s)
+- Hook Line (0-3s): "High prices in the United Kingdom."
+- Payoff Line: "Trump got elected."
+- Top-of-Screen Context Overlay: "What everyone missed about Spain's Brexit-style far-right turn"
 
-### Clip 3.7 — TIER 2 (Deep-Dive): Michael Harriot — Democrats Need a Southern Strategy
-- Slicing Range: [01:30:52] to [01:33:02] (~130s)
-- Hook Line (0-3s): "not a single black woman spoke."
-- Payoff Line: "where black voters outvote white voters."
-- Top-of-Screen Context Overlay: "Michael Harriot says Democrats must invest in the South"
+### Clip 3.7 — TIER 2 (Deep-Dive): Larry Stafford — Chuck Schumer Has Got to Go
+- Slicing Range: [01:19:21] to [01:22:11] (~170s)
+- Hook Line (0-3s): "Black communities and communities across this country have suffered as a result of Chuck Schumer's leadership."
+- Payoff Line: "at the very least reform the filibuster, if not get rid of it."
+- Top-of-Screen Context Overlay: "Larry Stafford calls out Chuck Schumer over Senate leadership vote"
 
 ## Batch 4
 
-### Clip 4.1 — TIER 1 (Micro): The South Showed Up — Why Dickens Wants the DNC
-- Slicing Range: [01:44:05] to [01:45:33] (~88s)
-- Hook Line (0-3s): "The South really showed up."
-- Payoff Line: "And if you invest in us, good things happen."
-- Top-of-Screen Context Overlay: "Mayor Dickens calls out DNC over skipping Atlanta"
+### Clip 4.1 — TIER 1 (Micro): Eight Was Too Late
+- Slicing Range: [01:31:26] to [01:32:12] (~46s)
+- Hook Line (0-3s): "We said eight was too late in the black community."
+- Payoff Line: "What What is behind that?"
+- Top-of-Screen Context Overlay: "What everyone missed about HIV and Black adolescents"
 
-### Clip 4.2 — TIER 1 (Micro): Black Tsunami — Dems Must Win the South
-- Slicing Range: [01:45:46] to [01:46:36] (~50s)
-- Hook Line (0-3s): "I I call it the black tsunami, not the blue tsunami."
-- Payoff Line: "They will not be able to win the presidency unless they win in the South."
-- Top-of-Screen Context Overlay: "Why Democrats cannot win without the South"
+### Clip 4.2 — TIER 1 (Micro): The Big Three Went Deaf
+- Slicing Range: [01:32:51] to [01:33:33] (~42s)
+- Hook Line (0-3s): "Dirty bad people."
+- Payoff Line: "something we do not have to contract."
+- Top-of-Screen Context Overlay: "Why Black America went silent on HIV stigma"
 
-### Clip 4.3 — TIER 1 (Micro): What's Next With Zero Black Women?
-- Slicing Range: [01:48:30] to [01:49:22] (~52s)
-- Hook Line (0-3s): "How the hell do you have a conference talking about what's next and not one black woman speaker there?"
-- Payoff Line: "That's 72 electoral college votes between those two states."
-- Top-of-Screen Context Overlay: "Texas voice confronts Democrats over missing black women"
+### Clip 4.3 — TIER 1 (Micro): Dispel the Down-Low Myth
+- Slicing Range: [01:37:20] to [01:38:34] (~74s)
+- Hook Line (0-3s): "How are women still the faster growing group of new HIV cases?"
+- Payoff Line: "HIV doesn't discriminate."
+- Top-of-Screen Context Overlay: "Howard confronts down-low myths on women's HIV rise"
 
-### Clip 4.4 — TIER 1 (Micro): Believe in Black Women — Kesha's Georgia Wave
-- Slicing Range: [01:49:21] to [01:50:16] (~55s)
-- Hook Line (0-3s): "Yeah, you better learn how to believe in data and believe what you seeing with your own eyes."
-- Payoff Line: "They organized, they mobilized, and we right behind them."
-- Top-of-Screen Context Overlay: "'Believe in black women' — Dickens on Georgia wins"
+### Clip 4.4 — TIER 1 (Micro): One Gift, Cyber Monday
+- Slicing Range: [01:55:36] to [01:56:47] (~71s)
+- Hook Line (0-3s): "Everybody, get yourself at least one gift this holiday season."
+- Payoff Line: "shopreadbag.com."
+- Top-of-Screen Context Overlay: "Candy Carter's Shop Red Bag Cyber Monday challenge"
 
-### Clip 4.5 — TIER 1 (Micro): Entrepreneurship Is Not Glamorous
-- Slicing Range: [02:11:04] to [02:12:19] (~75s)
-- Hook Line (0-3s): "I think one of the big misconceptions is I think that entre being an entrepreneur is glamorous."
-- Payoff Line: "that you have on that can help you grow your business."
-- Top-of-Screen Context Overlay: "Black Friday vendors bust the entrepreneur glamour myth"
+### Clip 4.5 — TIER 1 (Micro): He's Definitely Keeping the Cat
+- Slicing Range: [01:59:07] to [01:59:45] (~38s)
+- Hook Line (0-3s): "He's keeping it."
+- Payoff Line: "Don't lie to yourself, Grumpy Dad."
+- Top-of-Screen Context Overlay: "What everyone missed about Grumpy Dad's kitten rescue"
 
-### Clip 4.6 — TIER 2 (Deep-Dive): Choosing to Lose — South, Black Women, and 2028
-- Slicing Range: [01:50:51] to [01:52:49] (~118s)
-- Hook Line (0-3s): "And this is the fruit that comes off of that tree that she planted."
-- Payoff Line: "That's how late it was. That's how late."
-- Top-of-Screen Context Overlay: "What everyone missed about Democrats and Southern voters"
+### Clip 4.6 — TIER 2 (Deep-Dive): Forty-One Years of Stigma
+- Slicing Range: [01:32:09] to [01:34:14] (~125s)
+- Hook Line (0-3s): "I think the African-American story is something that should be explored more."
+- Payoff Line: "where we have an opportunity to do a lot better."
+- Top-of-Screen Context Overlay: "What everyone missed about HIV in Black America"
 
-### Clip 4.7 — TIER 2 (Deep-Dive): Essence Fest Eyes Atlanta — Clean Sheet or No Deal
-- Slicing Range: [01:58:11] to [02:01:11] (~180s)
-- Hook Line (0-3s): "that Essencefest will not be returning there."
-- Payoff Line: "You can't come to Atlanta with somebody looking for you from New Orleans."
-- Top-of-Screen Context Overlay: "Mayor Dickens confronts Essence Fest over unpaid vendors"
+### Clip 4.7 — TIER 2 (Deep-Dive): Shop Red Bag After DEI Rollbacks
+- Slicing Range: [01:43:01] to [01:44:48] (~107s)
+- Hook Line (0-3s): "so many blackowned brands were being impacted by the DEI roll backs."
+- Payoff Line: "the products in here are quality."
+- Top-of-Screen Context Overlay: "Why Candy Carter built Shop Red Bag after DEI cuts"

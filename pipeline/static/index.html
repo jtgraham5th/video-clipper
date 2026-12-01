@@ -236,6 +236,49 @@
       min-width: 0;
       margin-bottom: 0;
     }
+    .download-body {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.1fr) minmax(220px, 1fr);
+      gap: 14px;
+      align-items: start;
+      margin-top: 8px;
+    }
+    @media (max-width: 860px) {
+      .download-body { grid-template-columns: 1fr; }
+    }
+    .download-body video {
+      margin-top: 0;
+      max-height: 280px;
+    }
+    .download-copy label {
+      display: block;
+      margin: 0 0 6px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .download-copy label + .meta,
+    .download-copy label + div {
+      margin-bottom: 12px;
+    }
+    .download-copy .copy-block {
+      white-space: pre-wrap;
+      background: #0b121a;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.45;
+      max-height: 140px;
+      overflow: auto;
+    }
+    .download-copy .copy-block.empty {
+      color: var(--muted);
+      font-style: italic;
+    }
 
     .top-toolbar {
       display: flex;
@@ -343,12 +386,121 @@
       padding: 8px;
       border: 1px solid var(--line);
     }
+    .post-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .post-controls input[type=text] {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+    }
+    .post-layout {
+      display: grid;
+      grid-template-columns: minmax(200px, 280px) 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .post-layout { grid-template-columns: 1fr; }
+    }
+    .post-file-list button {
+      width: 100%;
+      margin: 4px 0;
+      text-align: left;
+      background: #243041;
+      color: var(--text);
+    }
+    .post-file-list button.active {
+      background: #1d3348;
+      color: #cfe8ff;
+      outline: 1px solid var(--accent);
+    }
+    .post-form label {
+      display: block;
+      margin: 12px 0 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .post-form input[type=text],
+    .post-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #121820;
+      color: var(--text);
+      font: inherit;
+    }
+    .post-form textarea { min-height: 96px; resize: vertical; }
+    .post-rules {
+      margin: 12px 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #121820;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .post-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .post-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .post-status[hidden] { display: none !important; }
+    .post-status .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #314456;
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: post-spin .7s linear infinite;
+      flex: 0 0 auto;
+    }
+    .post-status .mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1;
+      flex: 0 0 auto;
+    }
+    .post-status.ok .mark { background: #1d3a2c; color: var(--ok); }
+    .post-status.err .mark { background: #3a1d1d; color: var(--bad); }
+    .post-status.ok { color: #9fe0bc; }
+    .post-status.err { color: #f0a0a0; }
+    @keyframes post-spin { to { transform: rotate(360deg); } }
+    #postVideo { max-height: 360px; }
   </style>
 </head>
 <body class="clipper-view">
   <nav id="sidebar" aria-label="Desk">
     <div class="brand">Video Clipper</div>
     <a href="#clipper" data-view="clipper" class="active">Clipper</a>
+    <a href="#post" data-view="post">Post</a>
     <a href="#archive" data-view="archive">Archive</a>
     <a href="#broll" data-view="broll">Broll</a>
     <a href="#transcript" data-view="transcript">Transcript</a>
@@ -395,17 +547,56 @@
           <div id="downloads"></div>
           <div class="download-actions">
             <button id="replaceBtn" class="secondary" type="button" disabled>Replace clips</button>
-            <button id="opusBtn" type="button" disabled>Run Opus for 0 clips</button>
           </div>
         </section>
 
-        <section class="panel" id="panel-finished" style="margin-top:16px; display:none">
-          <h2>Opus finished</h2>
-          <div id="opusSummary" class="opus-summary" style="display:none"></div>
-          <div id="finished"></div>
-        </section>
-
         <div id="log"></div>
+      </section>
+
+      <section id="view-post" class="view">
+        <div id="postMessage"></div>
+        <section class="panel">
+          <h2>Post to YouTube</h2>
+          <div class="post-controls">
+            <input id="postDir" type="text" placeholder="/path/to/finished/clips" />
+            <button id="postDirBtn" class="secondary" type="button">Load folder</button>
+            <button id="postBrowseBtn" class="secondary" type="button">Choose folder</button>
+            <button id="postAuthBtn" class="secondary" type="button">Connect YouTube</button>
+          </div>
+          <div class="meta" id="postAuthStatus">Checking YouTube auth…</div>
+          <div class="post-layout" style="margin-top:16px">
+            <section>
+              <h2 style="margin-top:0">Clips</h2>
+              <div class="post-file-list" id="postFiles"></div>
+            </section>
+            <section class="post-form" id="postDetail" style="display:none">
+              <video id="postVideo" controls></video>
+              <div class="meta" id="postMatchNote"></div>
+              <label for="postTitle">Title</label>
+              <input id="postTitle" type="text" maxlength="100" />
+              <label for="postDescription">Description</label>
+              <textarea id="postDescription"></textarea>
+              <div class="post-rules">
+                Posts as a YouTube Short · Needs vertical/square video ≤ 3 minutes ·
+                Audience: Not made for kids · Privacy: Public · Adds #Shorts to title/description
+              </div>
+              <div class="post-actions">
+                <button id="postUploadBtn" type="button">Post to YouTube</button>
+                <div id="postUploadStatus" class="post-status" hidden aria-live="polite"></div>
+              </div>
+              <div class="meta" id="postUploadResult"></div>
+              <label for="postComment">Comment</label>
+              <textarea id="postComment" disabled></textarea>
+              <div class="post-actions">
+                <button id="postCommentBtn" type="button" disabled>Post comment</button>
+                <div id="postCommentStatus" class="post-status" hidden aria-live="polite"></div>
+              </div>
+            </section>
+            <section class="panel" id="postEmpty" style="display:none">
+              <div class="meta">Select a video clip to preview and post.</div>
+            </section>
+          </div>
+        </section>
       </section>
 
       <section id="view-archive" class="view">
@@ -449,12 +640,24 @@
       view: "clipper",
       dragId: null,
       dragFrom: null,
-      opusSelected: new Set(),
-      opusTouched: false,
+      keepSelected: new Set(),
+      keepTouched: false,
+      post: {
+        dir: "",
+        videos: [],
+        selected: null,
+        videoId: "",
+        videoUrl: "",
+        commentPosted: false,
+        busy: false,
+        uploadStatus: "idle",
+        commentStatus: "idle",
+      },
     };
 
     const TITLES = {
       clipper: "Clipper",
+      post: "Post",
       archive: "Archive",
       broll: "Broll",
       transcript: "Transcript",
@@ -484,6 +687,7 @@
       });
       $("pageTitle").textContent = TITLES[name] || name;
       if (name === "transcript") loadTranscript();
+      if (name === "post") initPostView();
       if (location.hash !== `#${name}`) history.replaceState(null, "", `#${name}`);
     }
 
@@ -526,11 +730,9 @@
       renderStepper(data);
       $("clearBtn").disabled = !(data.step === "review" && !data.busy && (data.top5 || []).length);
       $("confirmBtn").disabled = !(data.step === "review" && !data.busy && (data.top5 || []).length === 5);
-      const downloadSteps = ["downloading", "ready_for_opus"];
-      const opusSteps = ["opus", "done"];
+      const downloadSteps = ["downloading", "ready_for_opus", "done", "opus"];
       const showReview = data.step === "review";
       const showDownloads = downloadSteps.includes(data.step) || data.step === "confirming";
-      const showFinished = opusSteps.includes(data.step);
       $("panel-top5").style.display = showReview ? "block" : "none";
       $("panel-candidates").style.display = showReview ? "block" : "none";
       if (showReview) {
@@ -538,14 +740,7 @@
         renderCandidates(data.candidates || [], data);
       }
       $("panel-downloads").style.display = showDownloads ? "block" : "none";
-      $("panel-finished").style.display = showFinished ? "block" : "none";
       if (showDownloads) renderDownloads(data.downloads || [], data);
-      if (showFinished) {
-        renderFinished(data.finished || []);
-        renderOpusSummary(data.opus_summary || null);
-      } else {
-        $("opusSummary").style.display = "none";
-      }
       updateDownloadActions(data);
       renderFiles("archives", data.archives || [], "archive");
       renderFiles("broll", data.broll || [], "broll");
@@ -747,97 +942,247 @@
       };
     }
 
-    function syncOpusSelection(items) {
+    function syncKeepSelection(items) {
       const readyIds = items.filter((item) => item.ready && item.file && item.clip_id).map((item) => item.clip_id);
       const readySet = new Set(readyIds);
-      for (const id of [...state.opusSelected]) {
-        if (!readySet.has(id)) state.opusSelected.delete(id);
+      for (const id of [...state.keepSelected]) {
+        if (!readySet.has(id)) state.keepSelected.delete(id);
       }
       if (!readyIds.length) {
-        state.opusTouched = false;
+        state.keepTouched = false;
         return;
       }
-      if (!state.opusTouched) {
-        readyIds.forEach((id) => state.opusSelected.add(id));
+      if (!state.keepTouched) {
+        readyIds.forEach((id) => state.keepSelected.add(id));
       }
     }
 
     function updateDownloadActions(data) {
       const readyCount = (data.downloads || []).filter((item) => item.ready && item.file).length;
-      const selected = state.opusSelected.size;
-      const onDownload = data.step === "ready_for_opus" && !data.busy;
-      const label = selected === 1 ? "Run Opus for 1 clip" : `Run Opus for ${selected} clips`;
-      $("opusBtn").textContent = label;
-      $("opusBtn").disabled = !(onDownload && readyCount > 0 && selected > 0);
+      const selected = state.keepSelected.size;
+      const onDownload = ["ready_for_opus", "done"].includes(data.step) && !data.busy;
       $("replaceBtn").disabled = !(onDownload && readyCount > 0 && selected < readyCount);
     }
 
-    function renderOpusSummary(summary) {
-      const box = $("opusSummary");
-      if (!summary) {
-        box.style.display = "none";
-        box.innerHTML = "";
-        return;
+    function copyBlock(text, emptyLabel) {
+      const value = (text || "").trim();
+      if (!value) {
+        return `<div class="copy-block empty">${escapeHtml(emptyLabel)}</div>`;
       }
-      const lines = [`Finished ${summary.clips || 0} clip(s) with Opus.`];
-      if (summary.uncapped) {
-        lines.push("Account is uncapped — no monthly credit balance to report.");
-      } else {
-        if (summary.credits_used != null) {
-          lines.push(`Credits used this run: ${summary.credits_used}.`);
-        }
-        if (summary.credits_remaining != null) {
-          lines.push(`Credits remaining: ${summary.credits_remaining}.`);
-        }
-        if (summary.reset_at) {
-          lines.push(`Resets: ${summary.reset_at}.`);
-        }
-      }
-      box.innerHTML = lines.map((line) => `<div>${escapeHtml(line)}</div>`).join("");
-      box.style.display = "block";
+      return `<div class="copy-block">${escapeHtml(value)}</div>`;
     }
 
     function renderDownloads(items, data) {
-      syncOpusSelection(items);
+      syncKeepSelection(items);
       $("downloads").innerHTML = items.map((item) => {
         const src = item.ready && item.file ? `/media/raw/${encodeURIComponent(item.file.split("/").pop())}` : "";
         const id = item.clip_id || "";
-        const checked = state.opusSelected.has(id) ? "checked" : "";
+        const checked = state.keepSelected.has(id) ? "checked" : "";
         const disabled = !(item.ready && item.file) || data.busy ? "disabled" : "";
+        const title = item.overlay || item.title || "";
         return `
           <div class="download-row">
-            <input type="checkbox" data-clip-id="${escapeAttr(id)}" ${checked} ${disabled} aria-label="Select clip ${escapeAttr(id)} for Opus">
+            <input type="checkbox" data-clip-id="${escapeAttr(id)}" ${checked} ${disabled} aria-label="Keep clip ${escapeAttr(id)}">
             <div class="clip">
               <strong>${escapeHtml(id)}</strong> ${escapeHtml(item.title || "")}
               <div class="bar"><span style="width:${Math.min(100, item.percent || 0)}%"></span></div>
               <div class="meta">${Math.round(item.percent || 0)}%${item.file ? " · " + escapeHtml(item.file) : ""}</div>
-              ${src ? `<video controls src="${src}"></video>` : ""}
+              <div class="download-body">
+                <div>${src ? `<video controls src="${src}"></video>` : `<div class="meta">Preview appears when the clip is ready.</div>`}</div>
+                <div class="download-copy">
+                  <label>Title</label>
+                  ${copyBlock(title, "No title in top 5 yet.")}
+                  <label>Description</label>
+                  ${copyBlock(item.description, "No description in top 5 yet.")}
+                  <label>Comment</label>
+                  ${copyBlock(item.comment_question, "No comment question in top 5 yet.")}
+                </div>
+              </div>
             </div>
           </div>`;
       }).join("") || '<div class="meta">Downloads start after you confirm the top 5.</div>';
       $("downloads").querySelectorAll("input[type=checkbox]").forEach((box) => {
         box.addEventListener("change", () => {
-          state.opusTouched = true;
+          state.keepTouched = true;
           const clipId = box.dataset.clipId;
-          if (box.checked) state.opusSelected.add(clipId);
-          else state.opusSelected.delete(clipId);
+          if (box.checked) state.keepSelected.add(clipId);
+          else state.keepSelected.delete(clipId);
           updateDownloadActions(state.data || data);
         });
       });
       updateDownloadActions(data);
     }
 
-    function renderFinished(items) {
-      $("finished").innerHTML = items.map((item) => {
-        const name = (item.file || "").split("/").pop();
-        const src = item.ready && name ? `/media/finished/${encodeURIComponent(name)}` : "";
-        return `
-          <div class="clip">
-            <strong>${escapeHtml(name || item.file || "")}</strong>
-            <div class="bar"><span style="width:${Math.min(100, item.percent || (item.ready ? 100 : 0))}%"></span></div>
-            ${src ? `<video controls src="${src}"></video><div class="meta"><a href="${src}" download>Download</a></div>` : ""}
-          </div>`;
-      }).join("") || '<div class="meta">Finished Opus clips appear here.</div>';
+    async function initPostView() {
+      await refreshPostAuth();
+      if (!state.post.dir) {
+        try {
+          const res = await fetch("/api/post/dir");
+          const data = await res.json();
+          if (data.dir) {
+            state.post.dir = data.dir;
+            $("postDir").value = data.dir;
+          }
+        } catch (_) {}
+      } else {
+        $("postDir").value = state.post.dir;
+      }
+      if (state.post.dir) await loadPostVideos(state.post.dir);
+      else renderPostFiles();
+    }
+
+    async function refreshPostAuth() {
+      try {
+        const res = await fetch("/api/post/auth");
+        const data = await res.json();
+        if (!data.client_secret) {
+          $("postAuthStatus").textContent = "Add client_secret.json to the project root, then connect YouTube.";
+        } else if (data.authorized) {
+          $("postAuthStatus").textContent = "YouTube connected. Sign-in used the Google account that owns the channel.";
+        } else {
+          $("postAuthStatus").textContent = "YouTube client ready. Connect with the Black Reel News channel account.";
+        }
+      } catch (err) {
+        $("postAuthStatus").textContent = err.message;
+      }
+    }
+
+    async function loadPostVideos(dir) {
+      const cleaned = (dir || "").trim();
+      if (!cleaned) {
+        $("postMessage").innerHTML = `<div class="error">Enter a folder path with finished clips.</div>`;
+        return;
+      }
+      try {
+        const res = await fetch(`/api/post/videos?dir=${encodeURIComponent(cleaned)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || res.statusText);
+        state.post.dir = data.dir;
+        state.post.videos = data.videos || [];
+        $("postDir").value = state.post.dir;
+        $("postMessage").innerHTML = "";
+        if (state.post.selected) {
+          const still = state.post.videos.find((item) => item.path === state.post.selected.path);
+          state.post.selected = still || null;
+        }
+        renderPostFiles();
+        renderPostDetail();
+      } catch (err) {
+        $("postMessage").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function renderPostFiles() {
+      const videos = state.post.videos || [];
+      if (!state.post.dir) {
+        $("postFiles").innerHTML = '<div class="meta">Choose a folder of finished clips.</div>';
+        $("postDetail").style.display = "none";
+        $("postEmpty").style.display = "block";
+        return;
+      }
+      if (!videos.length) {
+        $("postFiles").innerHTML = '<div class="meta">No video clips found.</div>';
+        $("postDetail").style.display = "none";
+        $("postEmpty").style.display = "block";
+        return;
+      }
+      $("postFiles").innerHTML = videos.map((item) => {
+        const active = state.post.selected && state.post.selected.path === item.path ? "active" : "";
+        const note = item.matched ? (item.clip_id || "") : "no match";
+        return `<button type="button" class="${active}" data-path="${escapeAttr(item.path)}">${escapeHtml(item.name)}<div class="meta">${escapeHtml(note)}</div></button>`;
+      }).join("");
+      $("postFiles").querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.post.selected = state.post.videos.find((item) => item.path === btn.dataset.path) || null;
+          state.post.videoId = "";
+          state.post.videoUrl = "";
+          state.post.commentPosted = false;
+          state.post.uploadStatus = "idle";
+          state.post.commentStatus = "idle";
+          renderPostFiles();
+          renderPostDetail(true);
+        });
+      });
+      if (!state.post.selected) {
+        $("postDetail").style.display = "none";
+        $("postEmpty").style.display = "block";
+      }
+    }
+
+    function setPostActionStatus(el, status, label) {
+      if (!el) return;
+      el.className = "post-status";
+      if (!status || status === "idle") {
+        el.hidden = true;
+        el.innerHTML = "";
+        return;
+      }
+      el.hidden = false;
+      if (status === "loading") {
+        el.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>${escapeHtml(label || "Working…")}</span>`;
+        return;
+      }
+      if (status === "success") {
+        el.classList.add("ok");
+        el.innerHTML = `<span class="mark" aria-hidden="true">✓</span><span>${escapeHtml(label || "Done")}</span>`;
+        return;
+      }
+      if (status === "error") {
+        el.classList.add("err");
+        el.innerHTML = `<span class="mark" aria-hidden="true">✕</span><span>${escapeHtml(label || "Failed")}</span>`;
+      }
+    }
+
+    function renderPostDetail(seedFields) {
+      const item = state.post.selected;
+      if (!item) {
+        $("postDetail").style.display = "none";
+        $("postEmpty").style.display = "block";
+        $("postVideo").removeAttribute("src");
+        return;
+      }
+      $("postEmpty").style.display = "none";
+      $("postDetail").style.display = "block";
+      const src = `/media/post?dir=${encodeURIComponent(state.post.dir)}&path=${encodeURIComponent(item.path)}`;
+      if ($("postVideo").getAttribute("src") !== src) $("postVideo").src = src;
+      $("postMatchNote").textContent = item.matched
+        ? `Matched manifest clip ${item.clip_id}.`
+        : "No manifest match — fill title, description, and comment manually.";
+      if (seedFields) {
+        $("postTitle").value = item.title || "";
+        $("postDescription").value = item.description || "";
+        $("postComment").value = item.comment || "";
+      }
+      const uploaded = !!state.post.videoId;
+      const uploading = state.post.uploadStatus === "loading";
+      const commenting = state.post.commentStatus === "loading";
+      $("postComment").disabled = !uploaded || state.post.commentPosted || uploading || commenting;
+      $("postCommentBtn").disabled = !uploaded || state.post.commentPosted || uploading || commenting || !$("postComment").value.trim();
+      $("postUploadBtn").disabled = uploading || commenting || uploaded;
+      if (state.post.uploadStatus === "success" || uploaded) {
+        setPostActionStatus($("postUploadStatus"), "success", "Posted");
+      } else if (state.post.uploadStatus === "loading") {
+        setPostActionStatus($("postUploadStatus"), "loading", "Posting…");
+      } else if (state.post.uploadStatus === "error") {
+        setPostActionStatus($("postUploadStatus"), "error", "Failed");
+      } else {
+        setPostActionStatus($("postUploadStatus"), "idle");
+      }
+      if (state.post.commentStatus === "success" || state.post.commentPosted) {
+        setPostActionStatus($("postCommentStatus"), "success", "Posted");
+      } else if (state.post.commentStatus === "loading") {
+        setPostActionStatus($("postCommentStatus"), "loading", "Posting…");
+      } else if (state.post.commentStatus === "error") {
+        setPostActionStatus($("postCommentStatus"), "error", "Failed");
+      } else {
+        setPostActionStatus($("postCommentStatus"), "idle");
+      }
+      if (uploaded) {
+        const href = state.post.videoUrl || `https://www.youtube.com/shorts/${state.post.videoId}`;
+        $("postUploadResult").innerHTML = `Posted Short: <a href="${escapeAttr(href)}" target="_blank" rel="noreferrer">${escapeHtml(href)}</a>`;
+      } else {
+        $("postUploadResult").textContent = "";
+      }
     }
 
     function renderFiles(id, names, kind) {
@@ -893,8 +1238,8 @@
       );
       if (!ok) return;
       try {
-        state.opusSelected = new Set();
-        state.opusTouched = false;
+        state.keepSelected = new Set();
+        state.keepTouched = false;
         $("newProjectBtn").disabled = true;
         await post("/api/new-project", {});
         $("url").value = "";
@@ -926,23 +1271,109 @@
       }
     });
 
-    $("opusBtn").addEventListener("click", async () => {
+    $("replaceBtn").addEventListener("click", async () => {
       try {
-        const result = await post("/api/opus", { clip_ids: [...state.opusSelected] });
+        const result = await post("/api/replace", { keep_ids: [...state.keepSelected] });
+        state.keepTouched = false;
+        state.keepSelected = new Set();
         render(result.state);
       } catch (err) {
         $("message").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
       }
     });
 
-    $("replaceBtn").addEventListener("click", async () => {
+    $("postDirBtn").addEventListener("click", async () => {
+      await loadPostVideos($("postDir").value);
+    });
+
+    $("postBrowseBtn").addEventListener("click", async () => {
       try {
-        const result = await post("/api/replace", { keep_ids: [...state.opusSelected] });
-        state.opusTouched = false;
-        state.opusSelected = new Set();
-        render(result.state);
+        $("postBrowseBtn").disabled = true;
+        $("postMessage").innerHTML = `<div class="meta">Opening folder picker…</div>`;
+        const result = await post("/api/post/browse", { dir: $("postDir").value.trim() });
+        $("postDir").value = result.dir || "";
+        await loadPostVideos(result.dir || "");
       } catch (err) {
-        $("message").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+        $("postMessage").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+      } finally {
+        $("postBrowseBtn").disabled = false;
+      }
+    });
+
+    $("postAuthBtn").addEventListener("click", async () => {
+      try {
+        $("postAuthBtn").disabled = true;
+        $("postAuthStatus").textContent = "Opening Google sign-in… use the Black Reel News channel account.";
+        await post("/api/post/auth", {});
+        await refreshPostAuth();
+      } catch (err) {
+        $("postMessage").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+      } finally {
+        $("postAuthBtn").disabled = false;
+      }
+    });
+
+    $("postUploadBtn").addEventListener("click", async () => {
+      const item = state.post.selected;
+      if (!item) return;
+      try {
+        state.post.busy = true;
+        state.post.uploadStatus = "loading";
+        state.post.commentStatus = state.post.commentPosted ? "success" : "idle";
+        renderPostDetail();
+        $("postMessage").innerHTML = "";
+        const result = await post("/api/post/youtube", {
+          dir: state.post.dir,
+          path: item.path,
+          title: $("postTitle").value,
+          description: $("postDescription").value,
+        });
+        state.post.videoId = result.video_id;
+        state.post.videoUrl = result.url || `https://www.youtube.com/shorts/${result.video_id}`;
+        state.post.commentPosted = false;
+        state.post.uploadStatus = "success";
+        state.post.commentStatus = "idle";
+        $("postMessage").innerHTML = "";
+      } catch (err) {
+        state.post.uploadStatus = "error";
+        $("postMessage").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+      } finally {
+        state.post.busy = false;
+        renderPostDetail();
+      }
+    });
+
+    $("postComment").addEventListener("input", () => {
+      const uploaded = !!state.post.videoId;
+      const uploading = state.post.uploadStatus === "loading";
+      const commenting = state.post.commentStatus === "loading";
+      $("postCommentBtn").disabled = !uploaded || state.post.commentPosted || uploading || commenting || !$("postComment").value.trim();
+      if (state.post.commentStatus === "error" && $("postComment").value.trim()) {
+        state.post.commentStatus = "idle";
+        setPostActionStatus($("postCommentStatus"), "idle");
+      }
+    });
+
+    $("postCommentBtn").addEventListener("click", async () => {
+      if (!state.post.videoId) return;
+      try {
+        state.post.busy = true;
+        state.post.commentStatus = "loading";
+        renderPostDetail();
+        $("postMessage").innerHTML = "";
+        await post("/api/post/comment", {
+          video_id: state.post.videoId,
+          text: $("postComment").value,
+        });
+        state.post.commentPosted = true;
+        state.post.commentStatus = "success";
+        $("postMessage").innerHTML = `<div class="meta">Comment posted. Pin it in YouTube Studio if you want it pinned.</div>`;
+      } catch (err) {
+        state.post.commentStatus = "error";
+        $("postMessage").innerHTML = `<div class="error">${escapeHtml(err.message)}</div>`;
+      } finally {
+        state.post.busy = false;
+        renderPostDetail();
       }
     });
 

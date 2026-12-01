@@ -1,43 +1,43 @@
 ## Batch 2
 
-### Clip 2.1 — TIER 1 (Micro): November Still Waiting on Essence
-- Slicing Range: [00:38:36] to [00:39:12] (~36s)
-- Hook Line (0-3s): "that even up until today, Essence simply had not paid vendors."
-- Payoff Line: "It's November and it was over in July."
-- Top-of-Screen Context Overlay: "Why New Orleans is facing backlash over unpaid vendors"
+### Clip 2.1 — TIER 1 (Micro): Patel Stands Firm on Epstein Suicide
+- Slicing Range: [00:29:17] to [00:30:03] (~46s)
+- Hook Line (0-3s): "before I let you guys go I got to ask Director Patel um you had this forensic expert has become the latest to claim"
+- Payoff Line: "Yes. Yes, it is."
+- Top-of-Screen Context Overlay: "Reporter confronts Patel over Epstein murder claims"
 
-### Clip 2.2 — TIER 1 (Micro): Locals Frozen Out After the Money Grab
-- Slicing Range: [00:38:00] to [00:38:34] (~34s)
-- Hook Line (0-3s): "local people said wait a minute you're freezing us out of this."
-- Payoff Line: "local businesses, local folks who were saying we're being shut out."
-- Top-of-Screen Context Overlay: "What everyone missed about Essence Fest's vendor zones"
+### Clip 2.2 — TIER 1 (Micro): The Accuser the Newsroom Waved Away
+- Slicing Range: [00:30:12] to [00:30:56] (~44s)
+- Hook Line (0-3s): "There is an active accuser."
+- Payoff Line: "than there was to this."
+- Top-of-Screen Context Overlay: "Why TV barely covered Dr. Portnoff's Trump claims"
 
-### Clip 2.3 — TIER 1 (Micro): December 9 Replacement Festival
-- Slicing Range: [00:41:56] to [00:42:48] (~52s)
-- Hook Line (0-3s): "They said that on December 9th, the city of New Orleans and our tourism leaders will announce a new worldclass festival celebrating black culture over the Fourth of July weekend."
-- Payoff Line: "which is probably the truth, you know."
-- Top-of-Screen Context Overlay: "Why New Orleans panicking over Essence Fest leaving town"
+### Clip 2.3 — TIER 1 (Micro): Flo Knows You — The Story Doesn't
+- Slicing Range: [00:31:24] to [00:32:10] (~46s)
+- Hook Line (0-3s): "there's a difference, very important difference between news and advertising."
+- Payoff Line: "you get lost in these things."
+- Top-of-Screen Context Overlay: "What everyone missed about Flo versus Epstein news"
 
-### Clip 2.4 — TIER 1 (Micro): Panel — The End of Essence in NOLA
-- Slicing Range: [00:50:38] to [00:51:12] (~34s)
-- Hook Line (0-3s): "what we're now seeing is the end of Essence Festival in the city of New Orleans."
-- Payoff Line: "now find ourselves in."
-- Top-of-Screen Context Overlay: "Roland's panel confronts Essence over corporate sponsor pullback"
+### Clip 2.4 — TIER 1 (Micro): A Nine-Year-Old's Christmas List
+- Slicing Range: [00:40:36] to [00:41:12] (~36s)
+- Hook Line (0-3s): "the first thing he wants is an immigration lawyer."
+- Payoff Line: "And God bless Miss Rachel."
+- Top-of-Screen Context Overlay: "'Immigration lawyer first' — child's Christmas list"
 
-### Clip 2.5 — TIER 1 (Micro): Hotel Collapse Then LeBron Checks In
-- Slicing Range: [00:48:47] to [00:49:35] (~48s)
-- Hook Line (0-3s): "In 2019, uh, this is the year before COVID, the hotel occupancy was 91.2%."
-- Payoff Line: "But hopefully the next time we see you in New Orleans, we'll connect, brother."
-- Top-of-Screen Context Overlay: "Why New Orleans is facing backlash over Essence fallout"
+### Clip 2.5 — TIER 1 (Micro): Ethics Off the Table, Allies Go Quiet
+- Slicing Range: [00:37:26] to [00:38:41] (~75s)
+- Hook Line (0-3s): "Donald Trump basically said to corporate America, ethics do not matter."
+- Payoff Line: "That is not a good thing for our safety."
+- Top-of-Screen Context Overlay: "Why allies may stop sharing intel with Trump"
 
-### Clip 2.6 — TIER 2 (Deep-Dive): Shut Out, Unpaid, Maybe Run Its Course
-- Slicing Range: [00:38:26] to [00:40:29] (~123s)
-- Hook Line (0-3s): "local businesses, local folks who were saying we're being shut out."
-- Payoff Line: "they probably should go somewhere else."
-- Top-of-Screen Context Overlay: "Why Essence is facing backlash over unpaid New Orleans vendors"
+### Clip 2.6 — TIER 2 (Deep-Dive): Unredacted Questions From Zorro to the Regime
+- Slicing Range: [00:33:36] to [00:35:39] (~123s)
+- Hook Line (0-3s): "the Epstein files, it's difficult to keep them in the news without new developments."
+- Payoff Line: "money they can steal is unlimited."
+- Top-of-Screen Context Overlay: "What everyone missed about Zorro Ranch and Epstein acid"
 
-### Clip 2.7 — TIER 2 (Deep-Dive): Same Check, White Team Lead, Thirty Seconds
-- Slicing Range: [00:59:43] to [01:02:37] (~174s)
-- Hook Line (0-3s): "I get there, I walk in the banker, who's actually my client."
-- Payoff Line: "Proceed to the teller desk. We'll cash it for you."
-- Top-of-Screen Context Overlay: "Black realtor confronts Prosperity Bank over refused check"
+### Clip 2.7 — TIER 2 (Deep-Dive): Giving Tuesday Isn't Equal — Give Black
+- Slicing Range: [00:43:07] to [00:45:44] (~157s)
+- Hook Line (0-3s): "not all giving is very equal or equitable."
+- Payoff Line: "our communities thriving."
+- Top-of-Screen Context Overlay: "Bethia Carter on uneven Giving Tuesday dollars"

@@ -104,7 +104,7 @@ def test_desk_loads_existing_manifests_from_the_project_root(tmp_path: Path):
     assert snap["workflow"][1]["status"] == "current"
 
 
-def test_desk_resumes_ready_for_opus_when_raw_clips_exist(tmp_path: Path):
+def test_desk_resumes_done_when_raw_clips_exist(tmp_path: Path):
     test_desk_loads_existing_manifests_from_the_project_root(tmp_path)
     raw = tmp_path / "clips" / "raw"
     raw.mkdir(parents=True)
@@ -113,13 +113,14 @@ def test_desk_resumes_ready_for_opus_when_raw_clips_exist(tmp_path: Path):
 
     desk = Desk(tmp_path)
 
-    assert desk.step == "ready_for_opus"
+    assert desk.step == "done"
     assert desk.tracker == "slice"
     assert len(desk.downloads) == 5
     assert all(item["ready"] and item["file"] for item in desk.downloads)
     snap = desk.snapshot()
+    assert [step["id"] for step in snap["workflow"]] == ["start", "review", "confirm", "download"]
     assert snap["workflow"][3]["id"] == "download"
-    assert snap["workflow"][3]["status"] == "current"
+    assert snap["workflow"][3]["status"] == "done"
 
 
 def test_desk_clear_returns_clips_to_the_candidate_list(tmp_path: Path):
@@ -303,13 +304,31 @@ def test_replace_clips_deletes_unchecked_files_and_returns_to_review(tmp_path: P
 def test_goto_completed_review_from_download(tmp_path: Path):
     test_desk_loads_existing_manifests_from_the_project_root(tmp_path)
     desk = Desk(tmp_path)
-    desk.step = "ready_for_opus"
+    desk.step = "done"
     desk.downloads = [
         {"clip_id": "1.1", "title": "First", "percent": 100.0, "file": "clips/raw/a.mp4", "ready": True}
     ]
     desk.goto("review")
     assert desk.step == "review"
     assert desk.snapshot()["workflow"][3]["clickable"] is False
+
+
+def test_workflow_has_no_opus_step(tmp_path: Path):
+    test_desk_loads_existing_manifests_from_the_project_root(tmp_path)
+    desk = Desk(tmp_path)
+    ids = [step["id"] for step in desk.snapshot()["workflow"]]
+    assert ids == ["start", "review", "confirm", "download"]
+    assert "opus" not in ids
+
+
+def test_downloads_snapshot_includes_publish_copy(tmp_path: Path):
+    test_desk_loads_existing_manifests_from_the_project_root(tmp_path)
+    desk = Desk(tmp_path)
+    downloads = desk.snapshot()["downloads"]
+    assert downloads[0]["clip_id"] == "1.1"
+    assert "First" in downloads[0]["overlay"]
+    assert "Subscribe to Black Reel News" in downloads[0]["description"]
+    assert "One?" in downloads[0]["comment_question"]
 
 
 def test_new_project_resets_desk_and_clears_working_files(tmp_path: Path):

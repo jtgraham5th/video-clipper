@@ -1,43 +1,43 @@
 ## Batch 3
 
-### Clip 3.1 — TIER 1 (Micro): Black Forward — Jim Crow 2.0
-- Slicing Range: [01:09:38] to [01:10:38] (~60s)
-- Hook Line (0-3s): "You are about to see a economic calamity come down in black America."
-- Payoff Line: "this is the moment."
-- Top-of-Screen Context Overlay: "‘Jim Crow 2.0’ — Roland Martin on Black Forward book"
+### Clip 3.1 — TIER 1 (Micro): Freedom Does Not Protect Itself
+- Slicing Range: [00:56:42] to [00:57:21] (~39s)
+- Hook Line (0-3s): "Freedom does not protect itself."
+- Payoff Line: "simply because they do not share someone else's faith."
+- Top-of-Screen Context Overlay: "'Freedom does not protect itself' — Joy Reid on FFRF"
 
-### Clip 3.2 — TIER 1 (Micro): Town Hall — “Still Look European”
-- Slicing Range: [01:11:48] to [01:13:02] (~74s)
-- Hook Line (0-3s): "Today, Poland and Hungary are the only two member states who still look European."
-- Payoff Line: "Now I can't control people in Europe."
-- Top-of-Screen Context Overlay: "Attendee confronts Senator Scott on borders and faith"
+### Clip 3.2 — TIER 1 (Micro): Black Voters Matter Leaves It All on the Table
+- Slicing Range: [00:58:24] to [00:59:05] (~41s)
+- Hook Line (0-3s): "Black Voters Matter Fund, a fantastic organization that also gives money."
+- Payoff Line: "they leave it all on the table to make sure that people have the right to vote."
+- Top-of-Screen Context Overlay: "What everyone missed about Black Voters Matter's Giving Tuesday model"
 
-### Clip 3.3 — TIER 1 (Micro): Mississippi Kids — SNAP Cuts
-- Slicing Range: [01:13:33] to [01:14:36] (~65s)
-- Hook Line (0-3s): "children in Mississippi go to bed hungry."
-- Payoff Line: "to move our economy forward is jobs."
-- Top-of-Screen Context Overlay: "Voter calls out Scott over historic SNAP cuts"
+### Clip 3.3 — TIER 1 (Micro): What Reproductive Autonomy Looks Like in Practice
+- Slicing Range: [01:02:01] to [01:02:56] (~55s)
+- Hook Line (0-3s): "Women making health care decisions for themselves."
+- Payoff Line: "That's what reproductive autonomy looks like when it's put into practice."
+- Top-of-Screen Context Overlay: "Joy Reid on MSI United and women's chosen contraception"
 
-### Clip 3.4 — TIER 1 (Micro): Run Where Democrats Don’t
-- Slicing Range: [01:16:05] to [01:17:10] (~67s)
-- Hook Line (0-3s): "What advice would you give to a person who is standing up to run for one of those previously uncontested seats?"
-- Payoff Line: "That would be my advice."
-- Top-of-Screen Context Overlay: "Lex Scott advises first-time candidates in red districts"
+### Clip 3.4 — TIER 1 (Micro): Spain's Snap Election Went Sideways
+- Slicing Range: [01:03:59] to [01:05:13] (~74s)
+- Hook Line (0-3s): "Sanchez, uh, called for snap elections and it went sideways big time."
+- Payoff Line: "party and the farright Vox won a comfortable majority in today's election."
+- Top-of-Screen Context Overlay: "Why Pedro Sanchez is facing backlash over snap elections"
 
-### Clip 3.5 — TIER 1 (Micro): Tyree House — “No Reason at All”
-- Slicing Range: [01:22:56] to [01:23:52] (~58s)
-- Hook Line (0-3s): "it was no reason, no reason at all for this to happen to him."
-- Payoff Line: "You took my son and you have no reason to explain to me why."
-- Top-of-Screen Context Overlay: "‘No reason at all’ — Tyree House’s mother speaks"
+### Clip 3.5 — TIER 1 (Micro): Vox, the Roman Salute, and Anti-Immigrant Spain
+- Slicing Range: [01:07:15] to [01:08:29] (~74s)
+- Hook Line (0-3s): "came out and were like it's the immigrants fault."
+- Payoff Line: "secretary general of Vox, this far right-wing vehemently anti-immigrant party."
+- Top-of-Screen Context Overlay: "Joy Reid confronts Vox over Spain's far-right election surge"
 
-### Clip 3.6 — TIER 2 (Deep-Dive): Gerald Griggs — Police Narrative vs. Witnesses
-- Slicing Range: [01:24:07] to [01:26:20] (~133s)
-- Hook Line (0-3s): "You chase someone, you shoot them in the back."
-- Payoff Line: "explain to her what happened to her child."
-- Top-of-Screen Context Overlay: "Attorney Gerald Griggs disputes Henry County police account"
+### Clip 3.6 — TIER 2 (Deep-Dive): Spain's Collapse Mirrored Brexit Before Trump
+- Slicing Range: [01:09:00] to [01:11:11] (~131s)
+- Hook Line (0-3s): "High prices in the United Kingdom."
+- Payoff Line: "Trump got elected."
+- Top-of-Screen Context Overlay: "What everyone missed about Spain's Brexit-style far-right turn"
 
-### Clip 3.7 — TIER 2 (Deep-Dive): Michael Harriot — Democrats Need a Southern Strategy
-- Slicing Range: [01:30:52] to [01:33:02] (~130s)
-- Hook Line (0-3s): "not a single black woman spoke."
-- Payoff Line: "where black voters outvote white voters."
-- Top-of-Screen Context Overlay: "Michael Harriot says Democrats must invest in the South"
+### Clip 3.7 — TIER 2 (Deep-Dive): Larry Stafford — Chuck Schumer Has Got to Go
+- Slicing Range: [01:19:21] to [01:22:11] (~170s)
+- Hook Line (0-3s): "Black communities and communities across this country have suffered as a result of Chuck Schumer's leadership."
+- Payoff Line: "at the very least reform the filibuster, if not get rid of it."
+- Top-of-Screen Context Overlay: "Larry Stafford calls out Chuck Schumer over Senate leadership vote"

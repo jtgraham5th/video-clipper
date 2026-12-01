@@ -11,3 +11,9 @@ transcript.txt
 source-transcript*.vtt
 Clipping.pdf
 *.mp4
+
+# YouTube Post OAuth secrets and local Post UI state.
+client_secret.json
+client_secret*.json
+.youtube_token.json
+.post_dir

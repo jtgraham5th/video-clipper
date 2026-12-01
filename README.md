@@ -11,10 +11,32 @@ It was built for a YouTube Shorts channel. The pattern is broader than that. Any
 3. **Split.** An archivist agent divides the transcript into four or five batches of roughly 25–35 minutes, cut at topic changes. The result is `batches.json`.
 4. **Extract.** An editor agent reads each batch and proposes seven candidate clips: five short ones (about 30–90 seconds) and two longer ones (about 90–180 seconds). Each candidate has a time range, an opening line, a closing line, and a one-line on-screen caption.
 5. **Rank.** A ranker reads every candidate and keeps five. It prefers a moment that stands alone, opens on a clear point, and ends on a complete thought. It also drafts a short description and a discussion question. The result is `top_5_manifest.txt`.
-6. **Human review.** This is the required stop. The review desk lets a person read each candidate in context, swap one out, and confirm the five before any video is cut. Nothing publishes itself.
-7. **Cut.** Approved ranges are sliced into local video files. An optional later step can hand those files to a captioning service. Finished video stays on this machine.
+6. **Human review.** This is the required stop. The Clipper desk lets a person read each candidate in context, swap one out, and confirm the five before any video is cut. Nothing publishes itself.
+7. **Cut / Download.** Approved ranges are sliced into local MP4s under `clips/raw/`. The Clipper stepper ends here: **Start → Review → Confirm → Download**. Download cards show the preview beside Title (overlay), Description, and Comment from the top-five manifest.
+8. **Finish outside the desk.** Vertical Shorts (Brand Kit, CapCut, etc.) are produced from those raw cuts on this machine. Opus remains available only as a dormant CLI path (`orchestrate --from opus`), not in the desk UI.
+9. **Post.** The desk **Post** view uploads a selected finished local video as a YouTube Short and can post the discussion comment after the Short URL exists.
 
 Checks reject a batch that is missing clips, a top-five list that is not five items, and timestamps that are not in the transcript. A failed check is sent back to the agent to repair. It is not accepted.
+
+## Desk views
+
+Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) after starting `desk`.
+
+- **Clipper** — run the pipeline through Download, review the top five, replace unchecked clips, and inspect publish copy next to each download preview.
+- **Post** — choose a folder of finished clips (native macOS folder dialog), match each file to `top_5_manifest.txt` by clip id in the filename or by most overlay/title words, preview, edit title/description, upload as a Short, then post the comment. Status beside each button shows posting / success / failure.
+- **Archive / Broll / Transcript** — browse archived top-five cards, shot lists, and the working transcript.
+
+### Post / Shorts rules
+
+YouTube has no separate Shorts upload API. A file becomes a Short when it is **square or vertical** and **≤ 3 minutes**. The desk:
+
+1. Probes the file with `ffprobe` or `ffmpeg` before upload and rejects landscape or over-long files.
+2. Uploads as public, not made for kids.
+3. Adds `#Shorts` to the title and description when missing.
+4. Returns a `https://www.youtube.com/shorts/...` URL.
+5. Seeds Title from **Top-of-Screen Context Overlay**, Description, and Comment Question from the manifest when a match is found.
+
+Pinning a comment still happens in YouTube Studio if you want it pinned.
 
 ## One example
 
@@ -39,17 +61,29 @@ The full card, including the description and the comment question, is in `top_5_
 
 ## What stays on the machine that runs it
 
-API keys are read from the shell. They are never written into this repository.
+Secrets and local media stay off git:
 
-`CURSOR_API_KEY` runs the ranking agents. Create one at [cursor.com/dashboard/integrations](https://cursor.com/dashboard/integrations).
+| Item | Purpose |
+| --- | --- |
+| `CURSOR_API_KEY` (shell) | Ranking agents. Create one at [cursor.com/dashboard/integrations](https://cursor.com/dashboard/integrations). |
+| `OPUSCLIP_API_KEY` (shell, optional) | Only for dormant `orchestrate --from opus`. |
+| `client_secret.json` (gitignored) | Google OAuth Desktop client for YouTube uploads. Override path with `YOUTUBE_CLIENT_SECRETS`. |
+| `.youtube_token.json` (gitignored) | OAuth refresh token after **Connect YouTube**. |
+| `.post_dir` (gitignored) | Last Post folder path. |
+| `transcript.txt`, captions, MP4s | Stay local. |
 
-`OPUSCLIP_API_KEY` is used only for the optional caption-finish step.
+### YouTube OAuth setup
 
-The full transcript, the caption files, and the cut MP4s also stay local. GitHub has the code, the tests, the batch plan, the candidate list, and the approved top-five cards.
+1. Enable **YouTube Data API v3** in Google Cloud.
+2. Create an OAuth **Desktop** client and save it as `client_secret.json` in the project root.
+3. Add the Shorts channel Google account as an OAuth **test user** while the app is in Testing.
+4. In **Post → Connect YouTube**, sign in as that channel account (not only the Cloud project owner, if they differ).
+
+GitHub keeps the code, tests, batch plan, candidate list, and approved top-five cards — not OAuth secrets or finished video.
 
 ## Run it
 
-Python 3.11 or newer, plus [ffmpeg](https://ffmpeg.org/) and [yt-dlp](https://github.com/yt-dlp/yt-dlp) on your `PATH`.
+Python 3.11 or newer, plus [ffmpeg](https://ffmpeg.org/) (used to cut clips and to verify Shorts eligibility) and [yt-dlp](https://github.com/yt-dlp/yt-dlp) on your `PATH`.
 
 ```bash
 python3 -m venv venv
@@ -57,16 +91,18 @@ source venv/bin/activate
 pip install -e ".[dev]"
 pip install yt-dlp
 export CURSOR_API_KEY="your-key"
-export OPUSCLIP_API_KEY="your-key"   # only for the optional finish step
+export OPUSCLIP_API_KEY="your-key"   # optional; only for --from opus
 ```
 
-Open the review desk:
+Google API client libraries install with the package (`google-api-python-client`, `google-auth-oauthlib`, `google-auth-httplib2`).
+
+Open the desk:
 
 ```bash
 desk
 ```
 
-Then go to [http://127.0.0.1:8765/](http://127.0.0.1:8765/).
+Then go to [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Use **Clipper** through Download, finish vertical Shorts locally, then **Post** to upload and comment.
 
 Or run the pipeline from the command line. A full run stops after the top five are chosen and the clips are cut:
 
@@ -79,8 +115,9 @@ Useful partial runs:
 ```bash
 orchestrate "URL" --through ranker    # stop before B-roll and the cut
 orchestrate "URL" --from ranker       # re-rank the candidates already on disk
+orchestrate "URL" --from opus         # dormant caption-finish path; needs OPUSCLIP_API_KEY
 orchestrate "URL" --dry-run           # print the steps and exit
 pytest
 ```
 
-Start `desk` from the same activated environment the keys were exported in. The desk reads those variables when it launches.
+Start `desk` from the same activated environment where `CURSOR_API_KEY` was exported.

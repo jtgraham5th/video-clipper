@@ -1,0 +1,36 @@
+## Clip 1.7 — Control Fraud in the White House
+
+### Cue 1
+- Clip range: [00:00:11] to [00:00:15]
+- Source range: [00:22:48] to [00:22:52]
+- Spoken anchor: "This is the Trump crime enterprise."
+- Asset type: Headline Screenshot
+- Search query: New York Times Trump Organization fraud conviction headline
+
+### Cue 2
+- Clip range: [00:00:35] to [00:00:39]
+- Source range: [00:23:12] to [00:23:16]
+- Spoken anchor: "Um I'm teaching white collar crime this semester and I"
+- Asset type: Field Video
+- Search query: university law school classroom lecture white collar crime course
+
+### Cue 3
+- Clip range: [00:00:54] to [00:00:58]
+- Source range: [00:23:31] to [00:23:35]
+- Spoken anchor: "90s, we had the savings and loan crisis."
+- Asset type: Field Video
+- Search query: 1980s savings and loan crisis news archive footage FDIC
+
+### Cue 4
+- Clip range: [00:01:18] to [00:01:22]
+- Source range: [00:23:55] to [00:23:59]
+- Spoken anchor: "And one man, Bill Black, who was just a"
+- Asset type: Real Person Photo
+- Search query: William K. Black regulator savings loan crisis official portrait
+
+### Cue 5
+- Clip range: [00:01:57] to [00:02:01]
+- Source range: [00:24:34] to [00:24:38]
+- Spoken anchor: "in criminology called control fraud"
+- Asset type: Headline Screenshot
+- Search query: Bill Black The Best Way to Rob a Bank Is to Own One book cover control fraud

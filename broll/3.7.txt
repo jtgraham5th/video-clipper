@@ -1,36 +1,36 @@
-## Clip 3.7 — Michael Harriot — Democrats Need a Southern Strategy
+## Clip 3.7 — Larry Stafford — Chuck Schumer Has Got to Go
 
 ### Cue 1
-- Clip range: [00:00:01] to [00:00:05]
-- Source range: [01:30:53] to [01:30:57]
-- Spoken anchor: "Denver. It was called What's uh the What's Next? And what was crazy is that"
-- Asset type: Headline Screenshot
-- Search query: House Democrats retreat Denver "What's Next" conference 2025
+- Clip range: [00:00:04] to [00:00:08]
+- Source range: [01:19:25] to [01:19:29]
+- Spoken anchor: "of Chuck Schumer's leadership. We don't"
+- Asset type: Real Person Photo
+- Search query: Chuck Schumer Senate majority leader Capitol 2025 Reuters
 
 ### Cue 2
-- Clip range: [00:00:05] to [00:00:09]
-- Source range: [01:30:57] to [01:31:01]
-- Spoken anchor: "not a single black woman spoke."
-- Asset type: Field Video
-- Search query: Democratic caucus conference stage wide shot speakers podium
+- Clip range: [00:00:10] to [00:00:14]
+- Source range: [01:19:31] to [01:19:35]
+- Spoken anchor: "Medicare for all. We don't need a"
+- Asset type: Headline Screenshot
+- Search query: Democrats Medicare for All Senate block headline 2025
 
 ### Cue 3
-- Clip range: [00:00:11] to [00:00:15]
-- Source range: [01:31:03] to [01:31:07]
-- Spoken anchor: "Hakee Jeff, uh Virginia Speaker of the House Don Scott, uh uh Senator Rafael"
-- Asset type: Real Person Photo
-- Search query: Eric Holder Hakeem Jeffries Don Scott Virginia Rafael Warnock speaking event photo
+- Clip range: [00:00:20] to [00:00:24]
+- Source range: [01:19:41] to [01:19:45]
+- Spoken anchor: "backing hyperscale data centers"
+- Asset type: Field Video
+- Search query: hyperscale data center construction aerial utility grid
 
 ### Cue 4
-- Clip range: [00:00:54] to [00:00:58]
-- Source range: [01:31:46] to [01:31:50]
-- Spoken anchor: "like Stacy Abrams had a mathematical formula that they kept pushing, right?"
+- Clip range: [00:00:32] to [00:00:36]
+- Source range: [01:19:53] to [01:19:57]
+- Spoken anchor: "select Senator Chris Van Holland as the next majority leader."
 - Asset type: Real Person Photo
-- Search query: LaTosha Brown Black Voters Matter Stacey Abrams Georgia organizing photo
+- Search query: Chris Van Hollen Senate Democrats official portrait
 
 ### Cue 5
-- Clip range: [00:01:32] to [00:01:36]
-- Source range: [01:32:24] to [01:32:28]
-- Spoken anchor: "Louisiana, 463,000 black people voted."
+- Clip range: [00:02:44] to [00:02:48]
+- Source range: [01:22:05] to [01:22:09]
+- Spoken anchor: "very least reform the filibuster, if not"
 - Asset type: Headline Screenshot
-- Search query: Louisiana election 2024 Black voter turnout statistics news graphic
+- Search query: Senate filibuster reform Democrats Van Hollen Schumer news

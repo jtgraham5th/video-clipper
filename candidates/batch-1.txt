@@ -1,43 +1,43 @@
 ## Batch 1
 
-### Clip 1.1 — TIER 1 (Micro): Black-Owned Media Can't Be Scared
-- Slicing Range: [00:04:16] to [00:04:51] (~35s)
-- Hook Line (0-3s): "See this difference between Black Star Network and Blackown Media and something like CNN."
-- Payoff Line: "Bring your eyeballs home. You dig?"
-- Top-of-Screen Context Overlay: "What everyone missed about Black Star versus CNN"
+### Clip 1.1 — TIER 1 (Micro): Monday Corruption Rundown
+- Slicing Range: [00:01:38] to [00:02:18] (~40s)
+- Hook Line (0-3s): "Tonight on the show, uh we're going to talk uh about the absolute corruption"
+- Payoff Line: "So happy Cyber Monday to everyone."
+- Top-of-Screen Context Overlay: "Joy Reid previews Trump corruption and Cyber Monday show"
 
-### Clip 1.2 — TIER 1 (Micro): Essence Fest Leaves New Orleans
-- Slicing Range: [00:21:18] to [00:22:16] (~58s)
-- Hook Line (0-3s): "Essence Fest, which started in New Orleans, will no longer be there."
-- Payoff Line: "At the same time, I've always said that here in the city of New Orleans, we will continue to have a black cultural fest on Fourth of July weekend."
-- Top-of-Screen Context Overlay: "Why New Orleans is panicking over Essence Fest exit"
+### Clip 1.2 — TIER 1 (Micro): Aura Frames Cyber Monday
+- Slicing Range: [00:03:29] to [00:04:27] (~58s)
+- Hook Line (0-3s): "Aura Frames gives you the ability to really enjoy your memories"
+- Payoff Line: "Promo code joy. You can support the show by mentioning us at checkout."
+- Top-of-Screen Context Overlay: "'Promo code joy' — Joy Reid on Aura Frames deal"
 
-### Clip 1.3 — TIER 1 (Micro): The Festival Was Essence's Cash Cow
-- Slicing Range: [00:28:05] to [00:28:52] (~47s)
-- Hook Line (0-3s): "Folks, Essence Festival is responsible for 90% of the revenue of Essence Communications."
-- Payoff Line: "They did not have a product really outside of that."
-- Top-of-Screen Context Overlay: "What everyone missed about Essence's real business model"
+### Clip 1.3 — TIER 1 (Micro): Drudge Says He's Back
+- Slicing Range: [00:04:52] to [00:05:32] (~40s)
+- Hook Line (0-3s): "He's back. Of course, talking about Jensen Hang from Nvidia."
+- Payoff Line: "was actually really kind of frightening."
+- Top-of-Screen Context Overlay: "What everyone missed about Drudge's Jensen Huang headline"
 
-### Clip 1.4 — TIER 1 (Micro): DEI Money Dried Up
-- Slicing Range: [00:29:13] to [00:29:47] (~34s)
-- Hook Line (0-3s): "Well, guess what? That lasted 2022, 23, 24—boom, anti-DEI hits in 2025."
-- Payoff Line: "So, you begin to see the financial pressures."
-- Top-of-Screen Context Overlay: "Why Essence Fest is facing backlash over sponsorship cuts"
+### Clip 1.4 — TIER 1 (Micro): You're Not the Real Customer
+- Slicing Range: [00:06:21] to [00:07:12] (~51s)
+- Hook Line (0-3s): "The real customer here is not you."
+- Payoff Line: "ephemeral product whose customer is the government."
+- Top-of-Screen Context Overlay: "Joy Reid calls out who really pays for free AI"
 
-### Clip 1.5 — TIER 1 (Micro): Vendors Didn't Get Paid
-- Slicing Range: [00:30:41] to [00:31:20] (~39s)
-- Hook Line (0-3s): "The big criticism of folks in New Orleans was that Essence was not paying its vendors."
-- Payoff Line: "Well, no deal has been signed. Nothing has been signed by Atlanta."
-- Top-of-Screen Context Overlay: "New Orleans calls out Essence over unpaid vendor checks"
+### Clip 1.5 — TIER 1 (Micro): Trump Brags He Made the Call
+- Slicing Range: [00:07:18] to [00:08:45] (~87s)
+- Hook Line (0-3s): "he bragged about doing something that really should be illegal."
+- Payoff Line: "I felt very strongly that he should come back"
+- Top-of-Screen Context Overlay: "Joy Reid confronts Trump over illegal Nvidia board meddling"
 
-### Clip 1.6 — TIER 2 (Deep-Dive): Mayor Marino Ends the Partnership
-- Slicing Range: [00:21:58] to [00:23:51] (~113s)
-- Hook Line (0-3s): "It's been hard to resolve some of the issues that we've had with Sundown Media, the producers of Essence."
-- Payoff Line: "Music component for sure—that's always a key part of it with major national talent."
-- Top-of-Screen Context Overlay: "'Going separate ways' — Mayor Marino on Essence split"
+### Clip 1.6 — TIER 2 (Deep-Dive): Who Is They?
+- Slicing Range: [00:10:34] to [00:12:18] (~104s)
+- Hook Line (0-3s): "Who is they? You run the government, you [ __ ]"
+- Payoff Line: "And so this is where we're at."
+- Top-of-Screen Context Overlay: "Joy Reid breaks down Trump's on-air Nvidia confession"
 
-### Clip 1.7 — TIER 2 (Deep-Dive): From Magazine Party to Corporate Lifeline
-- Slicing Range: [00:26:59] to [00:29:19] (~140s)
-- Hook Line (0-3s): "Essence Fest started as a one-year celebration of Essence magazine and then it evolved into Essence Music Festival."
-- Payoff Line: "They were the largest live event in the country—not Black largest live event, period."
-- Top-of-Screen Context Overlay: "What everyone missed about Essence Fest's thirty-year rise"
+### Clip 1.7 — TIER 2 (Deep-Dive): Control Fraud in the White House
+- Slicing Range: [00:22:37] to [00:24:48] (~131s)
+- Hook Line (0-3s): "This is the Trump crime enterprise."
+- Payoff Line: "an enterprise so that you can run it as a fraud and enrich yourself."
+- Top-of-Screen Context Overlay: "David Cay Johnston on Trump and white-collar control fraud"

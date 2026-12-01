@@ -1,36 +1,36 @@
-## Clip 1.6 — Mayor Marino Ends the Partnership
+## Clip 1.6 — Who Is They?
 
 ### Cue 1
-- Clip range: [00:00:03] to [00:00:07]
-- Source range: [00:22:01] to [00:22:05]
-- Spoken anchor: "issues that we've had with with Sundown Media, the producers of Essence."
+- Clip range: [00:00:05] to [00:00:09]
+- Source range: [00:10:39] to [00:10:43]
+- Spoken anchor: "they did invest. Who is they? You run"
 - Asset type: Headline Screenshot
-- Search query: Essence Festival New Orleans Sundial partnership ends 2025
+- Search query: Donald Trump Nvidia Jensen Huang investigation "who is they" news headline
 
 ### Cue 2
-- Clip range: [00:00:10] to [00:00:14]
-- Source range: [00:22:08] to [00:22:12]
-- Spoken anchor: "with Atlanta, trying to get over to Atlanta."
-- Asset type: Headline Screenshot
-- Search query: Essence Festival moving Atlanta negotiations news
+- Clip range: [00:00:14] to [00:00:17]
+- Source range: [00:10:48] to [00:10:51]
+- Spoken anchor: "investigation. You mean the people who work for you, Donald Trump?"
+- Asset type: Real Person Photo
+- Search query: Donald Trump official White House portrait 2025
 
 ### Cue 3
-- Clip range: [00:00:17] to [00:00:21]
-- Source range: [00:22:15] to [00:22:19]
-- Spoken anchor: "black cultural fest on Fourth of July weekend"
-- Asset type: Field Video
-- Search query: New Orleans Fourth of July festival crowd Superdome convention center B-roll
+- Clip range: [00:00:26] to [00:00:30]
+- Source range: [00:11:00] to [00:11:04]
+- Spoken anchor: "he made the call to get Jensen Wong back uh to be president of Nvidia."
+- Asset type: Real Person Photo
+- Search query: Jensen Huang Nvidia CEO keynote official photo
 
 ### Cue 4
-- Clip range: [00:01:06] to [00:01:10]
-- Source range: [00:23:04] to [00:23:08]
-- Spoken anchor: "come out with some kind of mutual statement on going separate ways."
-- Asset type: Headline Screenshot
-- Search query: New Orleans city Essence Festival joint statement separate ways
+- Clip range: [00:00:30] to [00:00:33]
+- Source range: [00:11:04] to [00:11:07]
+- Spoken anchor: "They sell chips. That's what they do. What's wrong"
+- Asset type: Field Video
+- Search query: Nvidia GPU semiconductor manufacturing clean room b-roll
 
 ### Cue 5
-- Clip range: [00:01:29] to [00:01:33]
-- Source range: [00:23:27] to [00:23:31]
-- Spoken anchor: "So, is it fair to say that Essence won't be here anymore, though?"
-- Asset type: Field Video
-- Search query: Essence Festival New Orleans Ernest N Morial Convention Center exterior archival
+- Clip range: [00:01:20] to [00:01:24]
+- Source range: [00:11:54] to [00:11:58]
+- Spoken anchor: "That Judge Hong would not be indicted."
+- Asset type: Headline Screenshot
+- Search query: Judge Hong Nvidia indictment assurance Todd Blanch Trump news headline

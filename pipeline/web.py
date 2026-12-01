@@ -1,4 +1,4 @@
-"""Localhost desk for reviewing, downloading, and finishing clips."""
+"""Localhost desk for reviewing, downloading, and posting clips."""
 
 from __future__ import annotations
 
@@ -13,10 +13,10 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 from pipeline.archive import load_source, reset_working_project
-from pipeline.opus import OpusError, clean_api_key, read_usage, usage_delta
+from pipeline.opus import clean_api_key, read_usage, usage_delta
 from pipeline.progress import parse_progress_line
 from pipeline.review import (
     ClipBlock,
@@ -29,6 +29,18 @@ from pipeline.review import (
     write_top_five,
 )
 from pipeline.run import ROOT
+from pipeline.youtube_post import (
+    YouTubePostError,
+    auth_status,
+    get_credentials,
+    list_post_videos_from_manifest,
+    load_post_dir,
+    pick_directory,
+    post_comment,
+    resolve_media_path,
+    save_post_dir,
+    upload_video,
+)
 
 HOST = "127.0.0.1"
 PORT = 8765
@@ -102,7 +114,7 @@ class Desk:
                 "warning": warning,
                 "candidates": group_by_batch(available),
                 "top5": [block.as_dict() for block in self.top],
-                "downloads": list(self.downloads),
+                "downloads": self._downloads_snapshot(),
                 "finished": list(self.finished),
                 "opus_summary": dict(self.opus_summary) if self.opus_summary else None,
                 "archives": self._list_dir(self.root / "archive", ".txt"),
@@ -112,7 +124,7 @@ class Desk:
             }
 
     def _workflow(self) -> list[dict[str, str]]:
-        order = ["start", "review", "confirm", "download", "opus"]
+        order = ["start", "review", "confirm", "download"]
         current = {
             "idle": "start",
             "running": "start",
@@ -120,8 +132,8 @@ class Desk:
             "confirming": "confirm",
             "downloading": "download",
             "ready_for_opus": "download",
-            "opus": "opus",
-            "done": "opus",
+            "opus": "download",
+            "done": "download",
             "error": "start",
         }.get(self.step, "start")
         idx = order.index(current)
@@ -130,12 +142,11 @@ class Desk:
             "review": "Review",
             "confirm": "Confirm",
             "download": "Download",
-            "opus": "Opus",
         }
         steps: list[dict[str, str]] = []
         for position, key in enumerate(order):
             status = "done" if position < idx else "current" if position == idx else "todo"
-            if self.step == "done" and key == "opus":
+            if self.step == "done" and key == "download":
                 status = "done"
             steps.append(
                 {
@@ -171,13 +182,8 @@ class Desk:
         self._mark_downloads_ready()
         if self.downloads and all(item.get("ready") and item.get("file") for item in self.downloads):
             self._mark_finished_ready()
-            if self.finished and all(item.get("ready") for item in self.finished):
-                self.step = "done"
-                self.tracker = "opus"
-            else:
-                self.finished = []
-                self.step = "ready_for_opus"
-                self.tracker = "slice"
+            self.step = "done"
+            self.tracker = "slice"
             return
         self.step = "review"
         self.tracker = "review"
@@ -335,7 +341,7 @@ class Desk:
 
     def replace_clips(self, keep_ids: list[str]) -> None:
         with self.lock:
-            if self.step not in {"ready_for_opus", "done"}:
+            if self.step not in {"ready_for_opus", "done", "opus"}:
                 raise RuntimeError("Replace is available after downloads are ready.")
             if self.busy:
                 raise RuntimeError("A job is already running.")
@@ -393,14 +399,11 @@ class Desk:
                 self.tracker = "review"
             elif step_id == "download":
                 if any(item.get("ready") and item.get("file") for item in self.downloads):
-                    self.step = "ready_for_opus"
+                    self.step = "done"
                     self.tracker = "slice"
                 else:
                     self.step = "review"
                     self.tracker = "review"
-            elif step_id == "opus":
-                self.step = "done" if self.finished else "ready_for_opus"
-                self.tracker = "opus" if self.finished else "slice"
             else:
                 raise RuntimeError(f"Unknown step {step_id}.")
         self._emit({"type": "state", "state": self.snapshot()})
@@ -495,7 +498,7 @@ class Desk:
             with self.lock:
                 self.busy = False
                 self._mark_downloads_ready()
-                self.step = "ready_for_opus"
+                self.step = "done"
                 self.tracker = "slice"
             self._emit({"type": "state", "state": self.snapshot()})
             return
@@ -515,7 +518,7 @@ class Desk:
                 self.error = self.error or f"Download exited {code}."
             else:
                 self._mark_downloads_ready()
-                self.step = "ready_for_opus"
+                self.step = "done"
                 self.tracker = "slice"
         self._emit({"type": "state", "state": self.snapshot()})
 
@@ -663,6 +666,24 @@ class Desk:
                         break
             self._emit({"type": "opus", **event, "state": self.snapshot()})
 
+    def _downloads_snapshot(self) -> list[dict[str, Any]]:
+        by_id = {block.clip_id: block for block in self.top}
+        rows: list[dict[str, Any]] = []
+        for item in self.downloads:
+            row = dict(item)
+            block = by_id.get(str(item.get("clip_id") or ""))
+            if block:
+                data = block.as_dict()
+                row["overlay"] = str(data.get("overlay") or "")
+                row["description"] = str(data.get("description") or "")
+                row["comment_question"] = str(data.get("comment_question") or "")
+            else:
+                row.setdefault("overlay", "")
+                row.setdefault("description", "")
+                row.setdefault("comment_question", "")
+            rows.append(row)
+        return rows
+
     def _mark_downloads_ready(self) -> None:
         raw = self.root / "clips" / "raw"
         for index, block in enumerate(self.top):
@@ -800,12 +821,38 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
         path = parsed.path
+        query = parse_qs(parsed.query)
         if path in {"/", "/index.html"}:
             return self._file(Path(__file__).with_name("static") / "index.html", "text/html; charset=utf-8")
         if path == "/api/state":
             return self._json(DESK.snapshot())
         if path == "/api/events":
             return self._events()
+        if path == "/api/post/auth":
+            return self._json({"ok": True, **auth_status(DESK.root)})
+        if path == "/api/post/dir":
+            return self._json({"ok": True, "dir": load_post_dir(DESK.root)})
+        if path == "/api/post/videos":
+            directory = (query.get("dir") or [""])[0].strip() or load_post_dir(DESK.root)
+            if not directory:
+                return self._error(400, "Choose a directory with finished video clips.")
+            try:
+                videos = list_post_videos_from_manifest(DESK.root, directory)
+                save_post_dir(DESK.root, directory)
+            except YouTubePostError as exc:
+                return self._error(400, str(exc))
+            return self._json({"ok": True, "dir": directory, "videos": videos})
+        if path == "/media/post":
+            directory = (query.get("dir") or [""])[0].strip() or load_post_dir(DESK.root)
+            video_path = (query.get("path") or [""])[0].strip()
+            if not directory or not video_path:
+                return self._error(400, "dir and path are required.")
+            try:
+                target = resolve_media_path(directory, video_path)
+            except YouTubePostError as exc:
+                return self._error(400, str(exc))
+            mime = mimetypes.guess_type(str(target))[0] or "video/mp4"
+            return self._file(target, mime)
         if path.startswith("/media/raw/"):
             return self._media(DESK.root / "clips" / "raw", path.split("/media/raw/", 1)[1])
         if path.startswith("/media/finished/"):
@@ -861,9 +908,42 @@ class Handler(BaseHTTPRequestHandler):
                 DESK.replace_clips(ids)
             elif parsed.path == "/api/goto":
                 DESK.goto(str(payload.get("step") or ""))
+            elif parsed.path == "/api/post/dir":
+                directory = str(payload.get("dir") or "").strip()
+                if not directory:
+                    raise ValueError("dir is required.")
+                if not Path(directory).expanduser().is_dir():
+                    raise ValueError(f"Directory not found: {directory}")
+                saved = save_post_dir(DESK.root, directory)
+                return self._json({"ok": True, "dir": saved})
+            elif parsed.path == "/api/post/browse":
+                initial = str(payload.get("dir") or "").strip() or load_post_dir(DESK.root)
+                directory = pick_directory(initial=initial)
+                saved = save_post_dir(DESK.root, directory)
+                return self._json({"ok": True, "dir": saved})
+            elif parsed.path == "/api/post/auth":
+                get_credentials(DESK.root, interactive=True)
+                return self._json({"ok": True, **auth_status(DESK.root)})
+            elif parsed.path == "/api/post/youtube":
+                directory = str(payload.get("dir") or "").strip() or load_post_dir(DESK.root)
+                result = upload_video(
+                    DESK.root,
+                    path=str(payload.get("path") or ""),
+                    title=str(payload.get("title") or ""),
+                    description=str(payload.get("description") or ""),
+                    directory=directory or None,
+                )
+                return self._json({"ok": True, **result})
+            elif parsed.path == "/api/post/comment":
+                result = post_comment(
+                    DESK.root,
+                    video_id=str(payload.get("video_id") or ""),
+                    text=str(payload.get("text") or ""),
+                )
+                return self._json({"ok": True, **result})
             else:
                 return self._error(404, "Not found")
-        except (RuntimeError, ValueError) as exc:
+        except (RuntimeError, ValueError, YouTubePostError) as exc:
             return self._error(400, str(exc))
         self._json({"ok": True, "state": DESK.snapshot()})
 
@@ -945,9 +1025,14 @@ def main(argv: list[str] | None = None) -> None:
     print(f"Review desk at http://{HOST}:{port}/", flush=True)
     if not os.environ.get("CURSOR_API_KEY", "").strip():
         print("Warning: CURSOR_API_KEY is not set in this shell.", flush=True)
-    if not os.environ.get("OPUSCLIP_API_KEY", "").strip():
-        print("Warning: OPUSCLIP_API_KEY is not set in this shell.", flush=True)
-    print("Start the desk from the activated venv so both API keys are exported.", flush=True)
+    if not (DESK.root / "client_secret.json").is_file() and not os.environ.get(
+        "YOUTUBE_CLIENT_SECRETS", ""
+    ).strip():
+        print(
+            "Warning: client_secret.json not found. Post → Connect YouTube needs it.",
+            flush=True,
+        )
+    print("Start the desk from the activated venv so CURSOR_API_KEY is exported.", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
