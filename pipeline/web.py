@@ -18,6 +18,14 @@ from urllib.parse import parse_qs, unquote, urlparse
 from pipeline.archive import load_source, reset_working_project
 from pipeline.opus import clean_api_key, read_usage, usage_delta
 from pipeline.progress import parse_progress_line
+from pipeline.custom_clip import (
+    build_custom_block,
+    next_custom_clip_id,
+    replace_block,
+    source_duration_seconds,
+    upsert_custom,
+    write_candidates,
+)
 from pipeline.review import (
     ClipBlock,
     group_by_batch,
@@ -30,14 +38,18 @@ from pipeline.review import (
 )
 from pipeline.run import ROOT
 from pipeline.youtube_post import (
+    THUMBNAIL_AT_SECONDS,
     YouTubePostError,
+    archive_posted_video,
     auth_status,
+    extract_thumbnail,
     get_credentials,
     list_post_videos_from_manifest,
     load_post_dir,
     pick_directory,
     post_comment,
     resolve_media_path,
+    resolve_thumbnail_file,
     save_post_dir,
     upload_video,
 )
@@ -104,6 +116,7 @@ class Desk:
                     warning = f"{warning} {note}".strip() if warning else note
             chosen = {block.clip_id for block in self.top}
             available = [block for block in self.candidates if block.clip_id not in chosen]
+            pool = list(self.candidates) + list(self.top)
             return {
                 "url": self.url or show.get("url", ""),
                 "show": show,
@@ -120,6 +133,7 @@ class Desk:
                 "archives": self._list_dir(self.root / "archive", ".txt"),
                 "broll": self._list_dir(self.root / "broll", ".txt"),
                 "transcript": (self.root / "transcript.txt").is_file(),
+                "source_duration": source_duration_seconds(self.root, pool),
                 "log": self.log[-80:],
             }
 
@@ -265,6 +279,52 @@ class Desk:
             if self.step != "review":
                 raise RuntimeError("Clear is only available during review.")
             self.top = []
+        self._emit({"type": "state", "state": self.snapshot()})
+
+    def save_custom_clip(self, start: str, end: str, clip_id: str | None = None) -> None:
+        """Create a custom candidate or edit an existing clip's range and copy."""
+        with self.lock:
+            if self.step != "review":
+                raise RuntimeError("Custom clips are only available during review.")
+            if self.busy:
+                raise RuntimeError("A job is already running.")
+            pool = list(self.candidates) + list(self.top)
+            duration = source_duration_seconds(self.root, pool)
+            cleaned_id = (clip_id or "").strip()
+            if cleaned_id:
+                existing = next((block for block in pool if block.clip_id == cleaned_id), None)
+                if existing is None:
+                    raise ValueError(f"Unknown clip id: {cleaned_id}")
+                updated = build_custom_block(
+                    self.root,
+                    start=start,
+                    end=end,
+                    clip_id=cleaned_id,
+                    source_duration=duration or None,
+                    existing=existing,
+                )
+                if any(block.clip_id == cleaned_id for block in self.candidates):
+                    self.candidates = replace_block(self.candidates, updated)
+                else:
+                    self.candidates = upsert_custom(self.candidates, updated)
+                if any(block.clip_id == cleaned_id for block in self.top):
+                    self.top = replace_block(self.top, updated)
+                    write_top_five(self.root / "top_5_manifest.txt", self.top)
+            else:
+                new_id = next_custom_clip_id(pool)
+                updated = build_custom_block(
+                    self.root,
+                    start=start,
+                    end=end,
+                    clip_id=new_id,
+                    source_duration=duration or None,
+                )
+                self.candidates = upsert_custom(self.candidates, updated)
+            write_candidates(self.root / "candidates_manifest.txt", self.candidates)
+            self.log.append(
+                f"{'Updated' if cleaned_id else 'Created'} clip {updated.clip_id}: "
+                f"{updated.start} → {updated.end}."
+            )
         self._emit({"type": "state", "state": self.snapshot()})
 
     def confirm(self) -> None:
@@ -853,6 +913,34 @@ class Handler(BaseHTTPRequestHandler):
                 return self._error(400, str(exc))
             mime = mimetypes.guess_type(str(target))[0] or "video/mp4"
             return self._file(target, mime)
+        if path == "/media/post-thumb":
+            name = (query.get("file") or [""])[0].strip()
+            if not name:
+                return self._error(400, "file is required.")
+            try:
+                target = resolve_thumbnail_file(DESK.root, name)
+            except YouTubePostError as exc:
+                return self._error(400, str(exc))
+            return self._file(target, "image/jpeg")
+        if path == "/api/post/thumbnail":
+            directory = (query.get("dir") or [""])[0].strip() or load_post_dir(DESK.root)
+            video_path = (query.get("path") or [""])[0].strip()
+            if not directory or not video_path:
+                return self._error(400, "dir and path are required.")
+            try:
+                video = resolve_media_path(directory, video_path)
+                image = extract_thumbnail(DESK.root, video, at=THUMBNAIL_AT_SECONDS)
+            except YouTubePostError as exc:
+                return self._error(400, str(exc))
+            return self._json(
+                {
+                    "ok": True,
+                    "at": THUMBNAIL_AT_SECONDS,
+                    "file": image.name,
+                    "path": str(image),
+                    "url": f"/media/post-thumb?file={image.name}",
+                }
+            )
         if path.startswith("/media/raw/"):
             return self._media(DESK.root / "clips" / "raw", path.split("/media/raw/", 1)[1])
         if path.startswith("/media/finished/"):
@@ -894,6 +982,13 @@ class Handler(BaseHTTPRequestHandler):
                 DESK.set_top(ids)
             elif parsed.path == "/api/clear":
                 DESK.clear_top()
+            elif parsed.path == "/api/custom-clip":
+                clip_id = payload.get("clip_id")
+                DESK.save_custom_clip(
+                    str(payload.get("start") or ""),
+                    str(payload.get("end") or ""),
+                    None if clip_id in (None, "") else str(clip_id),
+                )
             elif parsed.path == "/api/confirm":
                 DESK.confirm()
             elif parsed.path == "/api/opus":
@@ -926,12 +1021,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"ok": True, **auth_status(DESK.root)})
             elif parsed.path == "/api/post/youtube":
                 directory = str(payload.get("dir") or "").strip() or load_post_dir(DESK.root)
+                thumb = str(payload.get("thumbnail") or "").strip()
                 result = upload_video(
                     DESK.root,
                     path=str(payload.get("path") or ""),
                     title=str(payload.get("title") or ""),
                     description=str(payload.get("description") or ""),
                     directory=directory or None,
+                    thumbnail=thumb or None,
+                    thumbnail_at=THUMBNAIL_AT_SECONDS,
                 )
                 return self._json({"ok": True, **result})
             elif parsed.path == "/api/post/comment":
@@ -939,6 +1037,15 @@ class Handler(BaseHTTPRequestHandler):
                     DESK.root,
                     video_id=str(payload.get("video_id") or ""),
                     text=str(payload.get("text") or ""),
+                )
+                return self._json({"ok": True, **result})
+            elif parsed.path == "/api/post/archive":
+                directory = str(payload.get("dir") or "").strip() or load_post_dir(DESK.root)
+                if not directory:
+                    raise ValueError("dir is required.")
+                result = archive_posted_video(
+                    directory=directory,
+                    path=str(payload.get("path") or ""),
                 )
                 return self._json({"ok": True, **result})
             else:

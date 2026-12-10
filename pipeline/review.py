@@ -8,9 +8,9 @@ from pathlib import Path
 
 from slice_manifest import RANGE_RE, timestamp_to_seconds
 
-_BATCH = re.compile(r"^##\s*Batch\s+(?P<batch>\d+)\s*$", re.I)
+_BATCH = re.compile(r"^##\s*Batch\s+(?P<batch>\d+|Custom)\s*$", re.I)
 _HEADING = re.compile(
-    r"^###\s*Clip\s+(?P<clip_id>\d+(?:\.\d+)?)(?:\s*[—–:\-]+\s*|\s+)(?P<rest>.+?)\s*$"
+    r"^###\s*Clip\s+(?P<clip_id>C\.\d+|\d+(?:\.\d+)?)(?:\s*[—–:\-]+\s*|\s+)(?P<rest>.+?)\s*$"
 )
 _TIER = re.compile(r"^TIER\s*(?P<tier>\d+)\s*\((?P<tier_name>[^)]+)\):\s*(?P<title>.+)$", re.I)
 _BULLET = re.compile(r"^-\s*(?P<label>[^:]+):\s*(?P<value>.*)\s*$")
@@ -205,8 +205,15 @@ def group_by_batch(blocks: list[ClipBlock]) -> list[dict[str, object]]:
             order.append(block.batch)
             grouped[block.batch] = []
         grouped[block.batch].append(block)
+    if "Custom" in order:
+        order = ["Custom"] + [batch for batch in order if batch != "Custom"]
     return [
-        {"batch": batch, "clips": [block.as_dict() for block in grouped[batch]]} for batch in order
+        {
+            "batch": batch,
+            "label": "Custom Clip" if batch == "Custom" else f"Batch {batch}",
+            "clips": [block.as_dict() for block in grouped[batch]],
+        }
+        for batch in order
     ]
 
 

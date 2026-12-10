@@ -11,10 +11,10 @@ It was built for a YouTube Shorts channel. The pattern is broader than that. Any
 3. **Split.** An archivist agent divides the transcript into four or five batches of roughly 25–35 minutes, cut at topic changes. The result is `batches.json`.
 4. **Extract.** An editor agent reads each batch and proposes seven candidate clips: five short ones (about 30–90 seconds) and two longer ones (about 90–180 seconds). Each candidate has a time range, an opening line, a closing line, and a one-line on-screen caption.
 5. **Rank.** A ranker reads every candidate and keeps five. It prefers a moment that stands alone, opens on a clear point, and ends on a complete thought. It also drafts a short description and a discussion question. The result is `top_5_manifest.txt`.
-6. **Human review.** This is the required stop. The Clipper desk lets a person read each candidate in context, swap one out, and confirm the five before any video is cut. Nothing publishes itself.
+6. **Human review.** This is the required stop. The Clipper desk lets a person read each candidate in context (text left, YouTube range preview right), swap one out, create or edit a **custom clip** (max 3 minutes), and confirm the five before any video is cut. Nothing publishes itself.
 7. **Cut / Download.** Approved ranges are sliced into local MP4s under `clips/raw/`. The Clipper stepper ends here: **Start → Review → Confirm → Download**. Download cards show the preview beside Title (overlay), Description, and Comment from the top-five manifest.
 8. **Finish outside the desk.** Vertical Shorts (Brand Kit, CapCut, etc.) are produced from those raw cuts on this machine. Opus remains available only as a dormant CLI path (`orchestrate --from opus`), not in the desk UI.
-9. **Post.** The desk **Post** view uploads a selected finished local video as a YouTube Short and can post the discussion comment after the Short URL exists.
+9. **Post.** The desk **Post** view uploads a selected finished local video as a YouTube Short, sets a custom thumbnail from the 1.0s frame after processing, can post the discussion comment, and can archive the local file after a successful upload.
 
 Checks reject a batch that is missing clips, a top-five list that is not five items, and timestamps that are not in the transcript. A failed check is sent back to the agent to repair. It is not accepted.
 
@@ -22,8 +22,8 @@ Checks reject a batch that is missing clips, a top-five list that is not five it
 
 Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) after starting `desk`.
 
-- **Clipper** — run the pipeline through Download, review the top five, replace unchecked clips, and inspect publish copy next to each download preview.
-- **Post** — choose a folder of finished clips (native macOS folder dialog), match each file to `top_5_manifest.txt` by clip id in the filename or by most overlay/title words, preview, edit title/description, upload as a Short, then post the comment. Status beside each button shows posting / success / failure.
+- **Clipper** — run the pipeline through Download, review the top five, replace unchecked clips, and inspect publish copy next to each download preview. During Review, **Custom clip** opens a range editor (drag handles + preview, max 3 minutes); Save writes Hook / Payoff / Overlay into a **Custom Clip** candidate section. **Edit clip** on a candidate card reopens the same modal to shorten or lengthen that range.
+- **Post** — choose a folder of finished clips (native macOS folder dialog), match each file to `top_5_manifest.txt` by clip id in the filename or by most overlay/title words, preview, edit title/description, upload as a Short, post the comment, then optionally **Archive** the local file. Status beside each button shows posting / success / failure.
 - **Archive / Broll / Transcript** — browse archived top-five cards, shot lists, and the working transcript.
 
 ### Post / Shorts rules
@@ -33,8 +33,12 @@ YouTube has no separate Shorts upload API. A file becomes a Short when it is **s
 1. Probes the file with `ffprobe` or `ffmpeg` before upload and rejects landscape or over-long files.
 2. Uploads as public, not made for kids.
 3. Adds `#Shorts` to the title and description when missing.
-4. Returns a `https://www.youtube.com/shorts/...` URL.
-5. Seeds Title from **Top-of-Screen Context Overlay**, Description, and Comment Question from the manifest when a match is found.
+4. Waits until YouTube processing succeeds, then sets a custom thumbnail from the **1.0s** frame (`.post_thumbs/`, gitignored).
+5. Returns a `https://www.youtube.com/shorts/...` URL.
+6. Seeds Title from **Top-of-Screen Context Overlay**, Description, and Comment Question from the manifest when a match is found.
+7. **Archive** moves the posted local file into an `Archive` folder next to the Post directory.
+
+If Connect YouTube fails with `invalid_grant`, delete `.youtube_token.json` and connect again. Testing-mode OAuth refresh tokens expire after about seven days.
 
 Pinning a comment still happens in YouTube Studio if you want it pinned.
 
@@ -70,6 +74,7 @@ Secrets and local media stay off git:
 | `client_secret.json` (gitignored) | Google OAuth Desktop client for YouTube uploads. Override path with `YOUTUBE_CLIENT_SECRETS`. |
 | `.youtube_token.json` (gitignored) | OAuth refresh token after **Connect YouTube**. |
 | `.post_dir` (gitignored) | Last Post folder path. |
+| `.post_thumbs/` (gitignored) | Extracted Shorts thumbnail JPEGs. |
 | `transcript.txt`, captions, MP4s | Stay local. |
 
 ### YouTube OAuth setup

@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -22,9 +24,13 @@ DEFAULT_CATEGORY_ID = "22"  # People & Blogs
 CLIENT_SECRET_ENV = "YOUTUBE_CLIENT_SECRETS"
 TOKEN_NAME = ".youtube_token.json"
 POST_DIR_NAME = ".post_dir"
+POST_THUMBS_NAME = ".post_thumbs"
+POST_ARCHIVE_ENV = "YOUTUBE_POST_ARCHIVE"
+DEFAULT_POST_ARCHIVE = Path("/Volumes/T7/Clipping Clips/Archive")
 SHORTS_MAX_SECONDS = 180
 SHORTS_TAG = "#Shorts"
 TITLE_MAX_LEN = 100
+THUMBNAIL_AT_SECONDS = 1.0
 _FFMPEG_DURATION_RE = re.compile(
     r"Duration:\s*(?P<h>\d+):(?P<m>\d+):(?P<s>\d+(?:\.\d+)?)"
 )
@@ -281,8 +287,62 @@ def resolve_media_path(directory: str | Path, video_path: str | Path) -> Path:
     return target
 
 
+def post_archive_dir() -> Path:
+    override = os.environ.get(POST_ARCHIVE_ENV, "").strip()
+    if override:
+        return Path(override).expanduser()
+    return DEFAULT_POST_ARCHIVE
+
+
+def _unique_destination(folder: Path, name: str) -> Path:
+    dest = folder / name
+    if not dest.exists():
+        return dest
+    stem = Path(name).stem
+    suffix = Path(name).suffix
+    index = 2
+    while True:
+        candidate = folder / f"{stem}_{index}{suffix}"
+        if not candidate.exists():
+            return candidate
+        index += 1
+
+
+def archive_posted_video(
+    *,
+    directory: str | Path,
+    path: str | Path,
+    archive_dir: str | Path | None = None,
+) -> dict[str, str]:
+    """Move a posted clip into the finished-clips Archive folder."""
+    source = resolve_media_path(directory, path)
+    dest_folder = Path(archive_dir).expanduser() if archive_dir else post_archive_dir()
+    try:
+        dest_folder.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        raise YouTubePostError(f"Could not create archive folder: {dest_folder}") from exc
+    if not dest_folder.is_dir():
+        raise YouTubePostError(f"Archive folder not found: {dest_folder}")
+    destination = _unique_destination(dest_folder.resolve(), source.name)
+    try:
+        source.rename(destination)
+    except OSError:
+        # Cross-device moves (e.g. some network mounts) need copy+delete.
+        try:
+            shutil.move(str(source), str(destination))
+        except OSError as exc:
+            raise YouTubePostError(f"Could not move {source.name} to archive.") from exc
+    return {
+        "name": destination.name,
+        "from": str(source),
+        "path": str(destination),
+        "archive_dir": str(dest_folder.resolve()),
+    }
+
+
 def get_credentials(root: Path, *, interactive: bool = False) -> Any:
     """Load or refresh OAuth credentials. When interactive, open a local browser flow."""
+    from google.auth.exceptions import RefreshError
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
     from google_auth_oauthlib.flow import InstalledAppFlow
@@ -300,9 +360,19 @@ def get_credentials(root: Path, *, interactive: bool = False) -> Any:
     if creds and creds.valid:
         return creds
     if creds and creds.expired and creds.refresh_token:
-        creds.refresh(Request())
-        token.write_text(creds.to_json(), encoding="utf-8")
-        return creds
+        try:
+            creds.refresh(Request())
+            token.write_text(creds.to_json(), encoding="utf-8")
+            return creds
+        except RefreshError:
+            # Testing-mode Google apps expire refresh tokens (~7 days).
+            token.unlink(missing_ok=True)
+            creds = None
+            if not interactive:
+                raise YouTubePostError(
+                    "YouTube login expired or was revoked. In Post, click Connect YouTube "
+                    "and sign in again as the channel account."
+                )
     if not interactive:
         raise YouTubePostError(
             "YouTube is not authorized yet. Use Connect YouTube in the Post view "
@@ -450,6 +520,145 @@ def shorts_url(video_id: str) -> str:
     return f"https://www.youtube.com/shorts/{video_id}"
 
 
+def post_thumbs_dir(root: Path) -> Path:
+    folder = root / POST_THUMBS_NAME
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder
+
+
+def thumbnail_cache_path(root: Path, video: Path, *, at: float = THUMBNAIL_AT_SECONDS) -> Path:
+    stat = video.stat()
+    key = f"{video.resolve()}|{stat.st_mtime_ns}|{stat.st_size}|{at:.3f}"
+    digest = hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
+    return post_thumbs_dir(root) / f"{digest}.jpg"
+
+
+def extract_thumbnail(
+    root: Path,
+    video: Path,
+    *,
+    at: float = THUMBNAIL_AT_SECONDS,
+    force: bool = False,
+) -> Path:
+    """Grab a JPEG still from the finished clip (default: 1.0s)."""
+    if not video.is_file():
+        raise YouTubePostError(f"Video not found: {video}")
+    dest = thumbnail_cache_path(root, video, at=at)
+    if dest.is_file() and dest.stat().st_size > 0 and not force:
+        return dest
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        raise YouTubePostError("ffmpeg is required to extract a thumbnail still.")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    # -ss before -i is fast enough for a 1s still; -y overwrites cache.
+    command = [
+        ffmpeg,
+        "-y",
+        "-ss",
+        f"{at:.3f}",
+        "-i",
+        str(video),
+        "-frames:v",
+        "1",
+        "-q:v",
+        "2",
+        str(dest),
+    ]
+    result = subprocess.run(command, capture_output=True, text=True, check=False)
+    if result.returncode != 0 or not dest.is_file() or dest.stat().st_size <= 0:
+        err = (result.stderr or result.stdout or "").strip().splitlines()
+        detail = err[-1] if err else f"ffmpeg failed for {video.name}"
+        raise YouTubePostError(f"Could not extract thumbnail at {at:.1f}s: {detail}")
+    return dest
+
+
+def resolve_thumbnail_file(root: Path, name: str) -> Path:
+    cleaned = Path(name).name
+    if not cleaned.endswith(".jpg") or ".." in cleaned:
+        raise YouTubePostError("Invalid thumbnail file.")
+    path = post_thumbs_dir(root) / cleaned
+    if not path.is_file():
+        raise YouTubePostError("Thumbnail not found.")
+    return path
+
+
+def wait_for_video_processed(
+    root: Path,
+    video_id: str,
+    *,
+    service: Any | None = None,
+    timeout_seconds: float = 360,
+    poll_seconds: float = 5,
+) -> dict[str, str]:
+    """Poll until YouTube finishes processing (required before Shorts thumbnails.set)."""
+    cleaned_id = video_id.strip()
+    if not cleaned_id:
+        raise YouTubePostError("video_id is required.")
+    yt = service or youtube_service(root, interactive=False)
+    deadline = time.monotonic() + timeout_seconds
+    last = {"uploadStatus": "", "processingStatus": ""}
+    while time.monotonic() < deadline:
+        response = yt.videos().list(part="status,processingDetails", id=cleaned_id).execute()
+        items = response.get("items") or []
+        if not items:
+            raise YouTubePostError(
+                f"Uploaded video {cleaned_id} was not found while waiting for processing."
+            )
+        item = items[0]
+        status = item.get("status") or {}
+        processing = item.get("processingDetails") or {}
+        upload_status = str(status.get("uploadStatus") or "")
+        processing_status = str(processing.get("processingStatus") or "")
+        last = {
+            "uploadStatus": upload_status,
+            "processingStatus": processing_status,
+        }
+        if upload_status in {"failed", "rejected", "deleted"}:
+            reason = status.get("failureReason") or status.get("rejectionReason") or upload_status
+            raise YouTubePostError(f"YouTube processing failed for {cleaned_id}: {reason}")
+        # Google: Shorts custom thumbs apply only after processingStatus == succeeded.
+        if processing_status == "succeeded":
+            return last
+        if not processing_status and upload_status == "processed":
+            return last
+        time.sleep(poll_seconds)
+    raise YouTubePostError(
+        "Timed out waiting for YouTube to finish processing before setting the "
+        f"Shorts thumbnail ({cleaned_id}: {last})."
+    )
+
+
+def set_video_thumbnail(
+    root: Path,
+    *,
+    video_id: str,
+    image_path: str | Path,
+    service: Any | None = None,
+    wait_for_processing: bool = True,
+) -> dict[str, str]:
+    from googleapiclient.errors import HttpError
+    from googleapiclient.http import MediaFileUpload
+
+    cleaned_id = video_id.strip()
+    image = Path(image_path).expanduser()
+    if not cleaned_id:
+        raise YouTubePostError("video_id is required.")
+    if not image.is_file():
+        raise YouTubePostError(f"Thumbnail not found: {image}")
+    yt = service or youtube_service(root, interactive=False)
+    if wait_for_processing:
+        wait_for_video_processed(root, cleaned_id, service=yt)
+    media = MediaFileUpload(str(image), mimetype="image/jpeg", resumable=False)
+    try:
+        yt.thumbnails().set(videoId=cleaned_id, media_body=media).execute()
+    except HttpError as exc:
+        raise YouTubePostError(
+            "Could not set custom thumbnail. The channel must be verified for custom "
+            f"thumbnails, and Shorts must finish processing first. Details: {exc}"
+        ) from exc
+    return {"video_id": cleaned_id, "thumbnail": str(image)}
+
+
 def upload_video(
     root: Path,
     *,
@@ -460,7 +669,9 @@ def upload_video(
     category_id: str = DEFAULT_CATEGORY_ID,
     service: Any | None = None,
     probe: bool = True,
-) -> dict[str, str]:
+    thumbnail: str | Path | None = None,
+    thumbnail_at: float = THUMBNAIL_AT_SECONDS,
+) -> dict[str, Any]:
     from googleapiclient.http import MediaFileUpload
 
     video = Path(path).expanduser()
@@ -492,10 +703,33 @@ def upload_video(
     video_id = str(response.get("id") or "")
     if not video_id:
         raise YouTubePostError("YouTube upload finished without a video id.")
-    return {
+    result: dict[str, Any] = {
         "video_id": video_id,
         "url": shorts_url(video_id),
+        "thumbnail_set": False,
+        "thumbnail_warning": "",
     }
+    try:
+        if thumbnail:
+            image = Path(thumbnail).expanduser()
+            if not image.is_file():
+                image = extract_thumbnail(root, video, at=thumbnail_at)
+        else:
+            image = extract_thumbnail(root, video, at=thumbnail_at)
+        # Shorts ignore early thumbnails.set; wait until processing completes.
+        set_video_thumbnail(
+            root,
+            video_id=video_id,
+            image_path=image,
+            service=yt,
+            wait_for_processing=True,
+        )
+        result["thumbnail_set"] = True
+        result["thumbnail"] = str(image)
+    except YouTubePostError as exc:
+        # Video already published; keep the upload successful.
+        result["thumbnail_warning"] = str(exc)
+    return result
 
 
 def post_comment(

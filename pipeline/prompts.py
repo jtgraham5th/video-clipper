@@ -83,10 +83,10 @@ Evaluation & Prioritization Rubric:
 Write only ./top_5_manifest.txt. Keep each selected clip in its original format, including the ## Batch header, the slicing range, the hook, the payoff, and the Top-of-Screen Context Overlay, so slice_manifest.py can parse it. Then add two lines:
 
 - Description: A high-converting YouTube Shorts description adhering to this exact 4-part structure on one single line:
-  1. 3 to 5 searchable hashtags with no spaces (e.g., #JoyReid #ByronDonalds #FloridaPolitics #BlackVoters).
-  2. A sharp, 1 to 2 sentence high-stakes editorial summary of the central clash or revelation (avoid passive language like "she talks about" or "she traces that idea").
-  3. Source credit: Map the source clip to its exact handle from this list ONLY: "Via @TheJoyReidShow", "Via @TheDonLemonShow", "Via @rolandsmartin", or "Via @NativeLandPod". If the clip source is not explicitly one of these four, output: "Via @[ShowOrHostHandle]".
-  4. Channel sign-off tagline: "Like, Share & Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Join in on the conversations that matter to our community!"
+  1. A sharp, 1 to 2 sentence high-stakes editorial summary of the central clash or revelation (avoid passive language like "she talks about" or "she traces that idea").
+  2. Source credit: Map the source clip to its exact handle from this list ONLY: "Via @TheJoyReidShow", "Via @TheDonLemonShow", "Via @rolandsmartin", "Via @TheJAAMPod", "Via @HigherLearning", "Via @AssemblyRequiredPodcast", or "Via @NativeLandPod". If the clip source is not explicitly one of these four, output: "Via @[ShowOrHostHandle]".This should be on its own line and do not end it with a period.
+  3. Channel sign-off tagline: "Like, Share & Subscribe to Black Reel News for daily unfiltered political analysis & cultural perspectives. Join in on the conversations that matter to our community!"
+  4. 3 to 5 searchable hashtags with no spaces (e.g., #JoyReid #ByronDonalds #FloridaPolitics #BlackVoters).
 
 - Comment Question: A high-engagement, culturally grounded pinned comment (under 30 words) that forces viewers to take a stand.
   - Structure (Two Beats):

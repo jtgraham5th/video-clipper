@@ -28,9 +28,9 @@ from pathlib import Path
 
 INFO_TTL_SECONDS = 90 * 60
 TIMESTAMP = r"\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?"
-BATCH_RE = re.compile(r"^##\s*Batch\s+(?P<batch>\d+)\b", re.IGNORECASE)
+BATCH_RE = re.compile(r"^##\s*Batch\s+(?P<batch>\d+|Custom)\b", re.IGNORECASE)
 HEADING_RE = re.compile(
-    r"^###\s*Clip\s+(?P<clip_id>\d+(?:\.\d+)?)(?:\s*[—–:\-]+\s*|\s+)(?P<rest>.+?)\s*$",
+    r"^###\s*Clip\s+(?P<clip_id>C\.\d+|\d+(?:\.\d+)?)(?:\s*[—–:\-]+\s*|\s+)(?P<rest>.+?)\s*$",
     re.IGNORECASE,
 )
 TIER_RE = re.compile(
